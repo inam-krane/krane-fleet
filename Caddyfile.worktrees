@@ -20,7 +20,7 @@ http://review.{$KRANE_DEV_DOMAIN:lvh.me}:{$KRANE_DEV_PROXY_PORT:8848} {
 }
 
 # Worktree slots for T3 threads: wtN.lvh.me:8848 -> that worktree's core on port 301N.
-# Claimed by ~/work/dev-local/dev-wt.sh.
+# Claimed by ~/work/krane-fleet/dev-wt.sh.
 (slot) {
 	http://{args[0]}.{$KRANE_DEV_DOMAIN:lvh.me}:{$KRANE_DEV_PROXY_PORT:8848} {
 		bind {$KRANE_DEV_PROXY_BIND:127.0.0.1 ::1}

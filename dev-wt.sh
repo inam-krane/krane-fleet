@@ -3,10 +3,10 @@
 #   dev-wt.sh start   claim a free slot (wt1-wt3), point .env.local at it, run Next (foreground)
 #   dev-wt.sh stop    stop this worktree's server and free its slot (T3 settle action)
 #   dev-wt.sh status  list slots
-# Needs Caddy from ~/work/dev-local/up.sh (Caddyfile.worktrees) and backends from `make up`.
+# Needs Caddy from ~/work/krane-fleet/up.sh (Caddyfile.worktrees) and backends from `make up`.
 set -euo pipefail
 SLOTS=(wt1 wt2 wt3)
-STATE="$HOME/work/dev-local/slots"
+STATE="$HOME/work/krane-fleet/slots"
 HEAP_MB="${WT_HEAP_MB:-2048}"
 wt="${T3CODE_WORKTREE_PATH:-$(git rev-parse --show-toplevel)}"
 mkdir -p "$STATE"
@@ -29,7 +29,7 @@ case "${1:-start}" in
     rm -f "$STATE/$s"; echo "stopped $s" ;;
   start)
     if [ "$(git -C "$wt" rev-parse --git-dir)" = "$(git -C "$wt" rev-parse --git-common-dir)" ]; then
-      echo "This is the main checkout, not a worktree. Run it with ~/work/dev-local/up.sh instead."
+      echo "This is the main checkout, not a worktree. Run it with ~/work/krane-fleet/up.sh instead."
       exit 1
     fi
     s=$(slot_of) || true
