@@ -25,7 +25,7 @@ recreate_from() {   # $1 = folder whose code and .env the container should use
     echo "Dependencies differ from main: rebuilding the image first (kai-api can take ~10 min)."
     build="--build"
   fi
-  local token=""; [ "$repo" = kai-api ] && token="$(gh auth token 2>/dev/null || true)"
+  local token=""; [ "$repo" = kai-api ] && token="$(gh auth token --user inam-krane 2>/dev/null || true)"
   (cd "$dir" && GITHUB_TOKEN="$token" docker compose -p "$project" -f docker-compose.yml \
      up -d --no-deps --force-recreate $build "$service")
   echo "$container now serves: $(serving)"

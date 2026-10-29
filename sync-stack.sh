@@ -65,7 +65,7 @@ if [ $DRY = 0 ]; then
        up $b --no-deps --exit-code-from migration migration) && note "platform" "migrations ran"
   fi
   if [[ "${NEED[kai-api]:-}" == *rebuild* ]]; then
-    (cd "$KRANE/kai-api" && GITHUB_TOKEN="$(gh auth token)" run docker compose build kai-api docintel-worker docintel-worker-heavy \
+    (cd "$KRANE/kai-api" && GITHUB_TOKEN="$(gh auth token --user inam-krane)" run docker compose build kai-api docintel-worker docintel-worker-heavy \
        && run docker compose up -d kai-api docintel-worker docintel-worker-heavy) && note "kai-api" "image rebuilt and restarted"
   fi
   if [[ "${NEED[core-api]:-}" == *rebuild* ]]; then
