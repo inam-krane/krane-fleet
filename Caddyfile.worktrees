@@ -1,0 +1,40 @@
+# Local only. Platform's proxy plus a second frontend host for a review worktree.
+# app.lvh.me:8848    -> the main apps checkout (core on 3000, web on 5173)
+# review.lvh.me:8848 -> the review worktree's core on 3010
+import /home/inam/work/krane/platform/dev/Caddyfile
+
+http://review.{$KRANE_DEV_DOMAIN:lvh.me}:{$KRANE_DEV_PROXY_PORT:8848} {
+	bind {$KRANE_DEV_PROXY_BIND:127.0.0.1 ::1}
+
+	route {
+		@root path / /core
+		redir @root /core/projects 302
+
+		handle /core/* {
+			reverse_proxy localhost:{$REVIEW_CORE_PORT:3010}
+		}
+
+		@rest path /*
+		redir @rest /core{uri} 302
+	}
+}
+
+# Worktree slots for T3 threads: wtN.lvh.me:8848 -> that worktree's core on port 301N.
+# Claimed by ~/work/dev-local/dev-wt.sh.
+(slot) {
+	http://{args[0]}.{$KRANE_DEV_DOMAIN:lvh.me}:{$KRANE_DEV_PROXY_PORT:8848} {
+		bind {$KRANE_DEV_PROXY_BIND:127.0.0.1 ::1}
+		route {
+			@root path / /core
+			redir @root /core/projects 302
+			handle /core/* {
+				reverse_proxy localhost:{args[1]}
+			}
+			@rest path /*
+			redir @rest /core{uri} 302
+		}
+	}
+}
+import slot wt1 3011
+import slot wt2 3012
+import slot wt3 3013
