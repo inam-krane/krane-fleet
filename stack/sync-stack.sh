@@ -80,7 +80,7 @@ if [ $DRY = 0 ]; then
   if [[ "${NEED[apps]:-}" == *install* ]]; then
     export PATH="$HOME/.local/share/fnm:$PATH"; eval "$(fnm env --shell bash)"
     (cd "$KRANE/apps" && fnm use --install-if-missing >/dev/null && run pnpm install --frozen-lockfile --prefer-offline) \
-      && note "apps" "pnpm install done. Restart ~/work/krane-fleet/up.sh to pick it up"
+      && note "apps" "pnpm install done. Restart ~/work/krane-fleet/stack/up.sh to pick it up"
   fi
   [[ "${NEED[platform]:-}" == *compose-changed* ]] && note "platform" "dev/docker-compose.yml changed. Consider 'make up' to apply"
 fi

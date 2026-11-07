@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Starts the dev proxy and the main apps checkout (core and web) on app.lvh.me:8848.
-# Worktree slots (wt1-wt3.lvh.me) use the same proxy; start them per thread with dev-wt.sh.
+# Worktree slots (wt1-wt3.lvh.me) use the same proxy; start them per thread with worktrees/dev-server.sh.
 # Backends (core-api, kai-api, iam, db) come from `make up` in platform as usual.
 # Ctrl-C stops everything this script started.
 set -euo pipefail
 
 MAIN="$HOME/work/krane/apps"
-HERE="$(cd "$(dirname "$0")" && pwd)"
-LOGS="$HERE/logs"
+HERE="$(dirname "$(readlink -f "$0")")"
+ROOT="$(dirname "$HERE")"
+LOGS="$ROOT/var/logs"
 mkdir -p "$LOGS"
 
 # WSL started without a login session leaves no runtime dir, and fnm cannot load node.
@@ -36,7 +37,7 @@ pids=()
 cleanup() { kill "${pids[@]}" 2>/dev/null || true; }
 trap cleanup EXIT INT TERM
 
-caddy run --config "$HERE/Caddyfile.worktrees" --adapter caddyfile >"$LOGS/caddy.log" 2>&1 &
+caddy run --config "$HERE/Caddyfile" --adapter caddyfile >"$LOGS/caddy.log" 2>&1 &
 pids+=($!)
 
 echo "main: http://app.lvh.me:8848/core/projects and /home/  ($MAIN)"

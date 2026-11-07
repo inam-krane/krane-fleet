@@ -1,8 +1,6 @@
 # Runtime state and secrets. Never commit these.
 backups/
-logs/
-slots/
-agent-demo/
+var/
 *.env
 *.env.*
 .env*

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Per-worktree dev servers for T3 threads: core (Next) and web (Vite) behind wtN.lvh.me.
-#   dev-wt.sh start   claim a free slot (wt1-wt3), point .env.local at it, run core on 301N and web on 518N (foreground)
-#   dev-wt.sh stop    stop this worktree's server and free its slot (T3 settle action)
-#   dev-wt.sh status  list slots
-# Needs Caddy from ~/work/krane-fleet/up.sh (Caddyfile.worktrees) and backends from `make up`.
+#   dev-server.sh start   claim a free slot (wt1-wt3), point .env.local at it, run core on 301N and web on 518N (foreground)
+#   dev-server.sh stop    stop this worktree's server and free its slot (T3 settle action)
+#   dev-server.sh status  list slots
+# Needs Caddy from ~/work/krane-fleet/stack/up.sh (stack/Caddyfile) and backends from `make up`.
 set -euo pipefail
 SLOTS=(wt1 wt2 wt3)
-STATE="$HOME/work/krane-fleet/slots"
+STATE="$HOME/work/krane-fleet/var/slots"
 HEAP_MB="${WT_HEAP_MB:-2048}"
 wt="${T3CODE_WORKTREE_PATH:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
 mkdir -p "$STATE"
@@ -29,7 +29,7 @@ case "${1:-start}" in
     rm -f "$STATE/$s"; echo "stopped $s" ;;
   start)
     if [ "$(git -C "$wt" rev-parse --git-dir)" = "$(git -C "$wt" rev-parse --git-common-dir)" ]; then
-      echo "This is the main checkout, not a worktree. Run it with ~/work/krane-fleet/up.sh instead."
+      echo "This is the main checkout, not a worktree. Run it with ~/work/krane-fleet/stack/up.sh instead."
       exit 1
     fi
     s=$(slot_of) || true
@@ -54,5 +54,5 @@ case "${1:-start}" in
     (cd "$wt/packages/core" && NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=$HEAP_MB" PORT=$port exec pnpm dev) &
     (cd "$wt/packages/web" && exec pnpm exec vite --port "$wport" --strictPort) &
     wait ;;
-  *) echo "usage: dev-wt.sh start|stop|status"; exit 2 ;;
+  *) echo "usage: dev-server.sh start|stop|status"; exit 2 ;;
 esac
