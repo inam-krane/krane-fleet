@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Per-worktree core dev server for T3 threads.
-#   dev-wt.sh start   claim a free slot (wt1-wt3), point .env.local at it, run Next (foreground)
+# Per-worktree dev servers for T3 threads: core (Next) and web (Vite) behind wtN.lvh.me.
+#   dev-wt.sh start   claim a free slot (wt1-wt3), point .env.local at it, run core on 301N and web on 518N (foreground)
 #   dev-wt.sh stop    stop this worktree's server and free its slot (T3 settle action)
 #   dev-wt.sh status  list slots
 # Needs Caddy from ~/work/krane-fleet/up.sh (Caddyfile.worktrees) and backends from `make up`.
@@ -8,7 +8,7 @@ set -euo pipefail
 SLOTS=(wt1 wt2 wt3)
 STATE="$HOME/work/krane-fleet/slots"
 HEAP_MB="${WT_HEAP_MB:-2048}"
-wt="${T3CODE_WORKTREE_PATH:-$(git rev-parse --show-toplevel)}"
+wt="${T3CODE_WORKTREE_PATH:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
 mkdir -p "$STATE"
 
 alive() { [ -n "${1:-}" ] && kill -0 "$1" 2>/dev/null; }
@@ -41,15 +41,18 @@ case "${1:-start}" in
     fi
     [ -z "$s" ] && { echo "All slots busy:"; "$0" status; exit 1; }
     port=$((3010 + ${s#wt}))
+    wport=$((5180 + ${s#wt}))
     url="http://$s.lvh.me:8848"
     env="$wt/packages/core/.env.local"
     [ -f "$env" ] || { echo "Missing $env (run the setup action first)"; exit 1; }
     sed -i "s#^NEXT_PUBLIC_BASE_URL=.*#NEXT_PUBLIC_BASE_URL=$url#" "$env"
     printf 'path=%s\npgid=%s\n' "$wt" "$(ps -o pgid= $$ | tr -d ' ')" > "$STATE/$s"
-    trap 'rm -f "$STATE/$s"' EXIT
+    trap 'rm -f "$STATE/$s"; kill 0 2>/dev/null' EXIT
     export PATH="$HOME/.local/share/fnm:$PATH"; eval "$(fnm env --shell bash)"
-    cd "$wt/packages/core" && fnm use --install-if-missing >/dev/null
-    echo "$s -> $url/core/projects  (port $port, heap ${HEAP_MB} MB)"
-    NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=$HEAP_MB" PORT=$port pnpm dev ;;
+    cd "$wt" && fnm use --install-if-missing >/dev/null
+    echo "$s -> $url/core/projects (core :$port, heap ${HEAP_MB} MB) and $url/home/ (web :$wport)"
+    (cd "$wt/packages/core" && NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=$HEAP_MB" PORT=$port exec pnpm dev) &
+    (cd "$wt/packages/web" && exec pnpm exec vite --port "$wport" --strictPort) &
+    wait ;;
   *) echo "usage: dev-wt.sh start|stop|status"; exit 2 ;;
 esac
