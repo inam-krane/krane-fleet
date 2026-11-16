@@ -18,6 +18,9 @@ does not use this repo.
 - `AGENTS.md` (this file) is for working in this repo. `krane/instructions.md` and
   `projects/<repo>/instructions.md` are loaded by a SessionStart hook into sessions in Krane
   repos. Edit them as content, do not follow them here.
+- `hooks/krane-context.sh` loads the Krane files into sessions. It is registered for Claude in
+  `claude-hooks.json` and for Codex in `codex/hooks.json`. Codex skips a changed hook until I
+  trust it again with `/hooks`, so tell me when you change the script or `codex/hooks.json`.
 - T3 Code runs the scripts in `stack/` and `worktrees/` by path. Before moving or renaming one,
   list the T3 actions that call it. T3 stores each action twice in
   `~/.t3/userdata/settings.json` (`projectScriptOverrides` and
