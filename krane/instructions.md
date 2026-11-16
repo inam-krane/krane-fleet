@@ -5,7 +5,7 @@ schedules, procurement). I work across its repos; each is cloned once under `~/w
 
 I'm a senior software engineer at Krane, leading frontend development and architecture.
 
-My team, with roles, GitHub logins and what each person owns, is in `team.md` next to this
+My team, with roles, GitHub logins, Linear names and Slack IDs, is in `team.md` next to this
 file (`~/work/krane-fleet/krane/team.md`). Read it before tagging, assigning, reviewing with or
 messaging anyone.
 
