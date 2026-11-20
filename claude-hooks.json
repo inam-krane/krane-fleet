@@ -3,7 +3,12 @@
     {
       "matcher": "startup|resume|clear|compact",
       "hooks": [
-        { "type": "command", "command": "/home/inam/.claude/hooks/krane-context.sh", "timeout": 5 }
+        {
+          "type": "command",
+          "command": "/home/inam/.claude/hooks/krane-context.sh",
+          "timeout": 5,
+          "statusMessage": "Add Krane and repo instructions"
+        }
       ]
     }
   ]

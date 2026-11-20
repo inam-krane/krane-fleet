@@ -9,7 +9,8 @@
             "type": "command",
             "command": "/home/inam/.claude/hooks/krane-context.sh",
             "timeout": 5,
-            "additionalContextLimit": 8000
+            "additionalContextLimit": 8000,
+            "statusMessage": "Add Krane and repo instructions"
           }
         ]
       }
