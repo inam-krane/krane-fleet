@@ -1,7 +1,7 @@
 # krane-fleet
 
 My Krane-specific agent and local-dev setup. It sits on top of my personal fleet
-(`~/personal/fleet`), whose `install.sh` links `hooks/` from here into Claude Code.
+(`~/personal/fleet`), whose `install.sh` links `skills/` and `hooks/` from here into Claude Code and Codex.
 
 ## Layout
 
@@ -9,6 +9,7 @@ My Krane-specific agent and local-dev setup. It sits on top of my personal fleet
 |---|---|
 | `stack/` | The shared local stack: `up.sh` (Caddy + the main apps checkout on app.lvh.me), `sync-stack.sh` (keep the main checkouts current), `Caddyfile` (app host + worktree slots) |
 | `worktrees/` | Scripts T3 project actions run per thread: `setup-apps.sh`, `setup-backend.sh`, `dev-server.sh` (wt1-wt3 slots), `backend.sh` (restart, logs, use, restore) |
+| `skills/` | Krane's PR workflow: `file-pr` (open a PR or a `gh stack`), `describe-pr` (title and description), `babysit-pr` (watch review and CI; `scripts/pr-wait`) |
 | `hooks/` | Claude Code hooks that only speak in Krane repos |
 | `var/` | Runtime only, git-ignored: `logs/`, `slots/` |
 
