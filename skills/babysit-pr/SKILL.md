@@ -65,6 +65,12 @@ Kill the old one only if its events do not reach you.
 With either watcher: when an event needs no action, end your turn without a
 message. Never post or say "still waiting".
 
+## Shell
+
+The shell may be zsh, which doesn't split an unquoted variable into words the way
+bash does. Quote variables, and run a script with more than a line or two through
+`bash`.
+
 ## GitHub rate limits
 
 `gh pr create`, `gh pr view`, and `gh pr checks` use GraphQL. When GraphQL is
@@ -88,7 +94,8 @@ resolve: reply, and leave it open.
 
 Codex reviews a normal push on its own, but not a force-push (an amend, a
 rebase, a stack sync), and it stops when its usage limit runs out. After a
-force-push, comment `@codex review` on the PR. If Codex says it hit its limit or
+force-push, comment `@codex review` only if the PR's own diff changed. A PR that
+was only rebased has nothing new to review, and every review spends credits. If Codex says it hit its limit or
 never reviews the head, tell the user once; don't wait for it.
 
 CI can also post bot comments, such as a risk gate ("needs one human
@@ -139,8 +146,9 @@ on GitHub.
   branch above onto its updated parent and pushes them with
   `--force-with-lease`. Don't rebase stacked branches by hand.
 - A sync force-pushes every branch above, so every watcher above wakes at once,
-  and Codex reviews none of them on its own. Handle them bottom-up, and comment
-  `@codex review` on each PR that changed.
+  and Codex reviews none of them on its own. Handle them bottom-up. Comment
+  `@codex review` only on the PRs whose own diff changed, not on every PR the
+  sync rebased.
 - Merge bottom-up, only when the user asked. `gh stack merge <pr>` merges every
   PR up to that one in one all-or-nothing step. Never merge a PR whose base
   hasn't merged.

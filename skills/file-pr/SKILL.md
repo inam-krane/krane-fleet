@@ -32,13 +32,25 @@ Before you submit, check the title, description and attachments for secrets and 
 ## Opening it
 
 Open a real PR, not a draft, so CI and the review bots run on it: `gh pr create --title ...
---body-file body.md --attach ...`. Open a draft only when the user asks, or when proof is still
-missing; then tell them what's missing.
+--body-file body.md --attach ... --reviewer ...`. Open a draft only when the user asks, or when
+proof is still missing; then tell them what's missing.
 
 If `gh pr create` fails because the GraphQL rate limit is used up, open it through REST:
 `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@body.md`.
 
 Don't post a follow-up comment unless it serves the user's request. Never merge.
+
+## Reviewers
+
+Request `beprajwal` and `kalindu-krane` on every PR. Add one or two people who last changed the
+files this PR touches:
+
+```bash
+gh api "repos/<owner>/<repo>/commits?path=<file>&per_page=10" --jq '.[].author.login'
+```
+
+Skip the PR's author and bots. Never request `benyn`. Pass them with `--reviewer` on
+`gh pr create`, or `gh pr edit --add-reviewer` on a PR that's already open.
 
 ## Stacked PRs
 
@@ -46,15 +58,19 @@ Don't post a follow-up comment unless it serves the user's request. Never merge.
 the stack shown on GitHub (https://gh.io/stacks). It is not the old manual way of pointing each PR's
 base at the branch below it. The user uses both. When you create a stack, use `gh stack`.
 
-- **New stack:** `gh stack init`, then `gh stack add <branch>` for each piece, bottom to top.
-- **Branches that already exist:** `gh stack init <bottom> <next> ... <top>`, in stack order.
-- **Open the PRs:** `gh stack submit --auto --open`. Without a terminal it can't open its editor,
-  so `--auto` gives each PR a generated title, and `--open` keeps them out of draft. Then set each
-  PR's real title and description with `describe-pr` and `gh pr edit <n> --title ...
-  --body-file ... --attach ...`, bottom to top.
+- **Track the stack locally:** `gh stack init`, then `gh stack add <branch>` for each new piece.
+  For branches that already exist, `gh stack init <bottom> <next> ... <top>`, in stack order. This
+  is what lets `gh stack sync` work later.
+- **Open the PRs with their real titles.** Write each title and description with `describe-pr`
+  first. Then push and open them bottom to top, each based on the branch below it:
+  `gh pr create --base <branch below> --head <branch> --title ... --body-file ... --attach ...
+  --reviewer ...`. The bottom one's base is `main` or the feature branch.
+- **Link them:** `gh stack link <pr> <pr> ...`, bottom to top, turns them into one stack on GitHub.
+- **Not `gh stack submit --auto`.** It opens every PR with a generated title first, which fails the
+  repo's PR title check, and fixing the titles after starts CI over on every PR.
+- **More than one remote:** pass `--remote origin` to `gh stack` commands.
 - **One piece per PR.** Each description covers only its own piece. GitHub shows the stack, so
   leave out a "Stacked on #..." line.
-- **PRs that already exist but aren't stacked:** `gh stack link <pr> <pr> ...`, bottom to top.
 - **After a change to a lower branch:** `gh stack sync`, never a hand rebase.
 
 ## After it's open
