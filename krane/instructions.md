@@ -58,6 +58,38 @@ The `:8848` proxy and the main apps checkout run from `~/work/krane-fleet/stack/
 - The local stack is shared by every open thread: one Postgres, one container per backend, one
   proxy. A change to shared data or a container affects all of them.
 
+## Local tools
+
+These scripts are what my T3 buttons run. Run them yourself; you don't need the buttons. Each one
+works from inside the checkout or worktree it acts on.
+
+**Safe, they touch only your own thread:**
+
+- `~/work/krane-fleet/worktrees/dev-server.sh start`: claims a free slot (wt1 to wt3) and runs
+  your apps worktree's core and web on `wtN.lvh.me:8848`. It runs in the foreground, so start it
+  as a background command. `dev-server.sh stop` frees the slot when you're done.
+  `dev-server.sh status` lists who holds which slot.
+- `~/work/krane-fleet/worktrees/backend.sh <kai|core> which`: says which folder the shared
+  kai-api or core-api container serves.
+- `~/work/krane-fleet/worktrees/backend.sh <kai|core> logs`: follows that container's logs.
+- `~/work/krane-fleet/stack/sync-stack.sh --dry-run`: reports what syncing the main checkouts
+  would change. It only fetches.
+- `~/work/krane-fleet/worktrees/setup-apps.sh`, `setup-backend.sh`, `setup-home.sh`: set up a new
+  worktree's local files and dependencies. T3 runs them when it makes a worktree. If a worktree is
+  missing its `.env` or `node_modules`, run `setup-home.sh <thread folder>` for a home thread, or
+  the repo's script with `T3CODE_PROJECT_ROOT=<main checkout>` and
+  `T3CODE_WORKTREE_PATH=<worktree>` set.
+
+**Shared, they change things every thread uses. Ask me first, every time:**
+
+- `backend.sh <kai|core> use`: points the shared container at your worktree's code, so every
+  frontend talks to it. `backend.sh <kai|core> restore` points it back at the main checkout.
+- `backend.sh <kai|core> restart`: restarts the shared container.
+- `stack/sync-stack.sh`: fast-forwards the main checkouts and runs what the changes need
+  (migrations, image rebuilds, `pnpm install`).
+- `stack/up.sh` and `make up` in platform start the proxy, the main apps checkout and the
+  backends. If they're down, tell me instead of starting or restarting them.
+
 ## Krane conventions
 
 - GitHub org `krane-tech`. Use `gh` as `inam-krane` (`GH_TOKEN=$(gh auth token --user
