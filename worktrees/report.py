@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 """Read-only report of every git worktree under ~/work/krane and ~/work/krane-fleet.
 
-  worktrees/report.py          print the table
-  worktrees/report.py --json   print the same data as JSON
+  worktrees/report.py                    print the table
+  worktrees/report.py --json             print the same data as JSON
+  worktrees/report.py --remove           remove every worktree in the safe group
+  worktrees/report.py --remove --only <repo>:<branch> [--only ...]
+                                         remove only these, if they're still safe
 
 Each worktree lands in one group:
   safe     merged or nothing unique, no local changes, every commit on GitHub: fine to delete
   look     local changes, commits not on GitHub, or an open PR with no activity for 14+ days
   in use   an active T3 thread owns it, or its open PR moved in the last 14 days
 Worktrees T3 didn't make are marked "manual"; T3's cleanup never touches them.
-It never deletes or changes anything.
+Without --remove it changes nothing. --remove checks each worktree again first, removes only the
+safe ones with a plain `git worktree remove` (which refuses unsaved changes), never touches look or
+in use, keeps every branch, and skips a kai-api or core-api worktree unless Docker confirms the
+shared container isn't serving it.
 """
 import json, os, sqlite3, subprocess, sys, time
 from pathlib import Path
@@ -116,10 +122,55 @@ def classify(repo, wt, threads, token):
             "age_days": age_days, "pr": pr_text, "manual": manual, "size": size(path), "why": "; ".join(why)}
 
 
+BACKENDS = {"kai-api": "kai", "core-api": "core"}
+
+
+def backend_serves(repo_name):
+    """The folder the shared container serves, or None if Docker can't say."""
+    out = run(["bash", str(HOME / "work/krane-fleet/worktrees/backend.sh"), BACKENDS[repo_name], "which"])
+    path = out.split("serves:")[-1].strip() if "serves:" in out else ""
+    return None if not path or path == "unknown" else os.path.realpath(path)
+
+
+def remove(rows, only):
+    removed, skipped = [], []
+    for r in rows:
+        key = f"{r['repo']}:{r['branch']}"
+        if only and key not in only:
+            continue
+        if r["group"] != "safe":
+            skipped.append((key, f"{r['group']}: {r['why']}")); continue
+        main_checkout = HOME / "work/krane" / r["repo"] if r["repo"] != "krane-fleet" else HOME / "work/krane-fleet"
+        if not os.path.isdir(r["path"]):
+            run(["git", "-C", str(main_checkout), "worktree", "prune"])
+            removed.append((key, "pruned the entry; the folder was already gone")); continue
+        if r["repo"] in BACKENDS:
+            serving = backend_serves(r["repo"])
+            if serving is None:
+                skipped.append((key, "Docker can't say which folder the shared container serves; start Docker and run again")); continue
+            if serving == os.path.realpath(r["path"]):
+                skipped.append((key, "the shared container serves this folder; run Restore main backend first")); continue
+        res = subprocess.run(["git", "-C", str(main_checkout), "worktree", "remove", r["path"]], capture_output=True, text=True)
+        if res.returncode == 0:
+            removed.append((key, f"removed {r['path']} ({r['size']}); branch kept"))
+        else:
+            skipped.append((key, "git refused: " + (res.stderr.strip().splitlines() or ["unknown error"])[-1]))
+    for key in only - {f"{r['repo']}:{r['branch']}" for r in rows}:
+        skipped.append((key, "no such worktree"))
+    for title, items in (("Removed", removed), ("Skipped", skipped)):
+        print(f"{title}: {len(items)}")
+        for key, why in items:
+            print(f"  - {key}: {why}")
+
+
 def main():
     token = gh_token()
     threads = active_thread_paths()
     rows = [classify(repo, wt, threads, token) for repo in ROOTS for wt in worktrees(repo)]
+    if "--remove" in sys.argv:
+        args = sys.argv[1:]
+        only = {args[i + 1] for i, a in enumerate(args) if a == "--only" and i + 1 < len(args)}
+        remove(rows, only); return
     if "--json" in sys.argv:
         print(json.dumps(rows, indent=2)); return
     if not rows:
