@@ -10,6 +10,8 @@ does not use this repo.
 - `worktrees/dev-server.sh status`: lists which worktree holds which slot.
 - `worktrees/backend.sh kai which` (or `core which`): shows which folder the shared backend
   container serves.
+- `worktrees/report.py`: read-only table of every worktree under `~/work/krane` and here, grouped
+  as safe to delete, needs a look, or in use. It changes nothing.
 - `~/personal/fleet/install.sh`: shows what installing `hooks/` would link. Apply only when I
   say so.
 
