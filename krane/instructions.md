@@ -11,6 +11,26 @@ messaging anyone.
 
 ## The repos
 
+Each repo lives at `~/work/krane/<repo>`. If one is missing, clone it from `krane-tech/<repo>`.
+Before you change a repo, or decide how a change should work in it, read its rules file. In apps,
+also read the `AGENTS.md` of each package on your path.
+
+- **apps** (the frontend: `core` on Next.js, `web` on Vite): `~/work/krane/apps`. Rules:
+  `AGENTS.md`, plus one per package.
+- **core-api** (Go, the API behind core): `~/work/krane/core-api`. Rules: `AGENTS.md`.
+- **kai-api** (Python, the AI side: AutoLog, submittal review, the agent):
+  `~/work/krane/kai-api`. Rules: `AGENTS.md`.
+- **iam-service** (Bun, sign-in and permissions): `~/work/krane/iam-service`. Rules: `AGENTS.md`.
+- **procurement** (Python, the API behind web's procurement): `~/work/krane/procurement`. Rules:
+  `CLAUDE.md`; it has no `AGENTS.md`.
+- **data-pipeline** (Dagster, the integration jobs): `~/work/krane/data-pipeline`. Rules:
+  `AGENTS.md`.
+- **platform** (the shared local stack and the database migrations): `~/work/krane/platform`.
+  Rules: `AGENTS.md`.
+- **krane-docs** (ADRs, tech specs, runbooks; the remote is `krane-tech/docs`):
+  `~/work/krane/krane-docs`. Rules: `AGENTS.md`.
+- **helm-apps** (the deploy charts): `~/work/krane/helm-apps`. No rules file.
+
 The team's map of what each repo does and its stack is
 `~/work/krane/krane-docs/platform/repository-overview.md`. Read it before working across repos.
 It dates from July 2026, so trust the code where they disagree. The facts it lacks:
@@ -27,13 +47,13 @@ It dates from July 2026, so trust the code where they disagree. The facts it lac
 
 The `:8848` proxy and the main apps checkout run from `~/work/krane-fleet/stack/up.sh`.
 
-`krane-docs` holds ADRs, tech specs and runbooks. `helm-apps` holds the charts.
-
 ## Working across repos
 
-- Read any repo at `~/work/krane/<repo>`. Never edit a repo other than the one this session is
-  in. If another repo needs a change, say what and where, and I start a thread there.
-- That clone may sit on a feature branch. For the current main, read
+- **In a repo's own thread**, change only that repo. If another repo needs a change, say what and
+  where, and I start a thread there.
+- **In a krane-fleet thread**, the home repo, plan across every repo, and change only the repos
+  the thread was given. Each one has its own worktree, branch and PR.
+- A clone may sit on a feature branch. For the current main, read
   `git -C ~/work/krane/<repo> show origin/main:<path>`.
 - The local stack is shared by every open thread: one Postgres, one container per backend, one
   proxy. A change to shared data or a container affects all of them.
