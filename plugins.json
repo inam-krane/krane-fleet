@@ -1,0 +1,6 @@
+{
+  "marketplaces": {
+    "krane": "krane-tech/docs"
+  },
+  "plugins": ["gitops@krane"]
+}
