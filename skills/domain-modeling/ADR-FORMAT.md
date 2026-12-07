@@ -1,6 +1,9 @@
 # ADR Format
 
-ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
+ADRs live in `~/work/krane-fleet/docs/adr/` and use sequential numbering with the area first in the
+slug: `0001-submittals-review-runs-on-upload.md`, `0002-procore-sync-is-one-way.md`. The area is
+the feature or system the decision is about (`submittals`, `autolog`, `procore`, `auth`), so one
+folder stays easy to scan.
 
 Create the `docs/adr/` directory lazily: only when the first ADR is needed.
 
@@ -27,7 +30,7 @@ The code says _what_ the app does, and stays the source of truth for it. An ADR 
 
 ## Numbering
 
-Scan `docs/adr/` for the highest existing number and increment by one.
+Scan `~/work/krane-fleet/docs/adr/` for the highest existing number and increment by one.
 
 ## When to offer an ADR
 

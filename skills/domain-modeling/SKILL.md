@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Build and sharpen the Krane domain model: the glossary and ADRs in krane-fleet. Use when discussing Krane terminology, writing or editing the glossary, or recording or editing an ADR.
 ---
 
 # Domain Modeling
@@ -9,41 +9,29 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## File structure
 
-Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
+Everything lives at the root of krane-fleet (`~/work/krane-fleet`), whichever repo the work is in:
 
 ```
-/
+~/work/krane-fleet/
 ├── GLOSSARY.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
-└── src/
+└── docs/
+    └── adr/
+        ├── 0001-submittals-review-runs-on-upload.md
+        └── 0002-procore-sync-is-one-way.md
 ```
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
-
-```
-/
-├── GLOSSARY-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── GLOSSARY.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── GLOSSARY.md
-│       └── docs/adr/
-```
-
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+- One glossary for all of Krane, one ADR folder for every decision, feature-specific or not.
+- Never create a `GLOSSARY.md` or a `docs/adr/` inside a Krane repo. The team doesn't use them, and
+  they would show up in a PR.
+- Create the files lazily: the glossary when the first term is resolved, `docs/adr/` when the
+  first ADR is needed.
+- The code lives in the Krane repos listed in the Krane instructions. Read it there.
 
 ## During the session
 
 ### Challenge against the glossary
 
-When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
+When the user uses a term that conflicts with the existing language in the glossary, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 
 ### Sharpen fuzzy language
 

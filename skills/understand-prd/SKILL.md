@@ -29,8 +29,9 @@ name, like `submittal-review`). Create files only when you first need them.
   design, an engineer by name).
 - `NOTES.md`: how I like to be taught, when I tell you.
 
-The glossary is global, at `~/work/krane-fleet/domain/GLOSSARY.md`. Add a term only once I use
-it correctly, and pick one name per thing.
+The glossary is global, at `~/work/krane-fleet/GLOSSARY.md`, in the format and rules of the
+`domain-modeling` skill. Add a term only once I use it correctly, or when the PRD uses two names
+for one thing, and pick one name per thing.
 
 ## Steps
 

@@ -55,6 +55,9 @@ The `:8848` proxy and the main apps checkout run from `~/work/krane-fleet/stack/
   the thread was given. Each one has its own worktree, branch and PR.
 - A clone may sit on a feature branch. For the current main, read
   `git -C ~/work/krane/<repo> show origin/main:<path>`.
+- My glossary and ADRs are private, at the krane-fleet root: `GLOSSARY.md` and `docs/adr/`.
+  Never create a `GLOSSARY.md` or `docs/adr/` inside a Krane repo. The team's ADRs are a
+  separate set, in `krane-docs/adr/`.
 - The local stack is shared by every open thread: one Postgres, one container per backend, one
   proxy. A change to shared data or a container affects all of them.
 
