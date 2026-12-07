@@ -70,8 +70,12 @@ works from inside the checkout or worktree it acts on.
 
 - `~/work/krane-fleet/worktrees/dev-server.sh start`: claims a free slot (wt1 to wt3) and runs
   your apps worktree's core and web on `wtN.lvh.me:8848`. It runs in the foreground, so start it
-  as a background command. `dev-server.sh stop` frees the slot when you're done.
-  `dev-server.sh status` lists who holds which slot.
+  as a background command. If the proxy on 8848 is down, it starts it first; leave the proxy
+  running. `dev-server.sh stop` frees the slot when you're done. `dev-server.sh status` lists
+  who holds which slot.
+- Screenshots and previews only from your slot URL, `wtN.lvh.me:8848`. Never fall back to the raw
+  Vite or Next port (518N, 301N): without the proxy, sign-in and API calls break and the
+  screenshots are wrong. If the slot URL fails, stop and tell me.
 - `~/work/krane-fleet/worktrees/backend.sh <kai|core> which`: says which folder the shared
   kai-api or core-api container serves.
 - `~/work/krane-fleet/worktrees/backend.sh <kai|core> logs`: follows that container's logs.
@@ -90,8 +94,9 @@ works from inside the checkout or worktree it acts on.
 - `backend.sh <kai|core> restart`: restarts the shared container.
 - `stack/sync-stack.sh`: fast-forwards the main checkouts and runs what the changes need
   (migrations, image rebuilds, `pnpm install`).
-- `stack/up.sh` and `make up` in platform start the proxy, the main apps checkout and the
-  backends. If they're down, tell me instead of starting or restarting them.
+- `stack/up.sh` (the main apps checkout) and `make up` in platform (the backends). If they're
+  down, tell me instead of starting or restarting them. The proxy is the one exception:
+  `dev-server.sh start` brings it up on its own.
 
 ## Krane conventions
 

@@ -3,13 +3,29 @@
 #   dev-server.sh start   claim a free slot (wt1-wt3), point .env.local at it, run core on 301N and web on 518N (foreground)
 #   dev-server.sh stop    stop this worktree's server and free its slot (T3 settle action)
 #   dev-server.sh status  list slots
-# Needs Caddy from ~/work/krane-fleet/stack/up.sh (stack/Caddyfile) and backends from `make up`.
+# start brings up the shared Caddy proxy (stack/Caddyfile) if it is down. Caddy then runs on its
+# own: stopping a slot never stops it. Backends still come from `make up` in platform.
 set -euo pipefail
 SLOTS=(wt1 wt2 wt3)
 STATE="$HOME/work/krane-fleet/var/slots"
 HEAP_MB="${WT_HEAP_MB:-2048}"
 wt="${T3CODE_WORKTREE_PATH:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
 mkdir -p "$STATE"
+
+PROXY_LOG="$HOME/work/krane-fleet/var/logs/caddy.log"
+
+proxy_up() { ss -ltn | grep -q ':8848 '; }
+
+# Start Caddy in its own session, so a slot's stop (which kills its process group) can't take it down.
+ensure_proxy() {
+  proxy_up && return 0
+  echo "Proxy on :8848 is down; starting Caddy (it keeps running after this slot stops)."
+  mkdir -p "$(dirname "$PROXY_LOG")"
+  setsid caddy run --config "$HOME/work/krane-fleet/stack/Caddyfile" --adapter caddyfile \
+    >"$PROXY_LOG" 2>&1 </dev/null &
+  for _ in $(seq 20); do proxy_up && return 0; sleep 0.5; done
+  echo "Caddy did not come up on :8848. See $PROXY_LOG"; exit 1
+}
 
 alive() { [ -n "${1:-}" ] && kill -0 "$1" 2>/dev/null; }
 slot_of() { grep -lx "path=$wt" "$STATE"/wt* 2>/dev/null | head -1 | xargs -r basename; }
@@ -32,6 +48,8 @@ case "${1:-start}" in
       echo "This is the main checkout, not a worktree. Run it with ~/work/krane-fleet/stack/up.sh instead."
       exit 1
     fi
+    ensure_proxy
+    [ -n "$(docker ps -q 2>/dev/null)" ] || echo "Warning: no Docker containers running. The backends come from \`make up\` in platform; ask Inam."
     s=$(slot_of) || true
     if [ -z "$s" ]; then
       for c in "${SLOTS[@]}"; do

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Starts the dev proxy and the main apps checkout (core and web) on app.lvh.me:8848.
-# Worktree slots (wt1-wt3.lvh.me) use the same proxy; start them per thread with worktrees/dev-server.sh.
+# Worktree slots (wt1-wt3.lvh.me) use the same proxy; start them per thread with worktrees/dev-server.sh,
+# which starts Caddy on its own if it is down. If Caddy is already running, this script reuses it.
 # Backends (core-api, kai-api, iam, db) come from `make up` in platform as usual.
 # Ctrl-C stops everything this script started.
 set -euo pipefail
@@ -23,9 +24,15 @@ eval "$(fnm env --shell bash)"
 command -v pnpm >/dev/null || { echo "pnpm not found after loading fnm"; exit 1; }
 command -v caddy >/dev/null || { echo "caddy not found on PATH"; exit 1; }
 
+# A slot thread may already have started Caddy (worktrees/dev-server.sh). Reuse it; refuse anything else.
+reuse_caddy=0
 if ss -ltn | grep -q ':8848 '; then
-  echo "Port 8848 is already in use. Stop the other proxy (or make up-web) first."
-  exit 1
+  if ss -ltnp | grep ':8848 ' | grep -q '"caddy"'; then
+    reuse_caddy=1; echo "Caddy already on :8848; reusing it (Ctrl-C here leaves it running)."
+  else
+    echo "Port 8848 is already in use. Stop the other proxy (or make up-web) first."
+    exit 1
+  fi
 fi
 
 # Next 14 dev memory grows with every route it compiles (4.7 GB seen warm). A heap cap keeps
@@ -37,8 +44,10 @@ pids=()
 cleanup() { kill "${pids[@]}" 2>/dev/null || true; }
 trap cleanup EXIT INT TERM
 
-caddy run --config "$HERE/Caddyfile" --adapter caddyfile >"$LOGS/caddy.log" 2>&1 &
-pids+=($!)
+if [ $reuse_caddy = 0 ]; then
+  caddy run --config "$HERE/Caddyfile" --adapter caddyfile >"$LOGS/caddy.log" 2>&1 &
+  pids+=($!)
+fi
 
 echo "main: http://app.lvh.me:8848/core/projects and /home/  ($MAIN)"
 cd "$MAIN" && NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=$MAIN_HEAP_MB" DEV_PROXY=1 pnpm dev
