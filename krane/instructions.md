@@ -58,6 +58,11 @@ The `:8848` proxy and the main apps checkout run from `~/work/krane-fleet/stack/
 - My glossary and ADRs are private, at the krane-fleet root: `GLOSSARY.md` and `docs/adr/`.
   Never create a `GLOSSARY.md` or `docs/adr/` inside a Krane repo. The team's ADRs are a
   separate set, in `krane-docs/adr/`.
+- Never mention my private setup in anything the team sees: PRs, commits, Linear tickets and
+  comments, Slack, code comments, and docs in team repos. That covers my skills, fleet and
+  krane-fleet, the glossary, ADRs, local scripts and slots, and any path under `~/work/krane-fleet`
+  or `~/personal`. Write as if they don't exist. The one exception: tickets made from my private
+  spec in Linear link it, for the agent that picks them up.
 - The local stack is shared by every open thread: one Postgres, one container per backend, one
   proxy. A change to shared data or a container affects all of them.
 

@@ -1,22 +1,22 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "Turn the current conversation into a spec and publish it as a private Linear document: no interview, just synthesis of what you've already discussed."
 disable-model-invocation: true
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Run it in the thread where we grilled the work: the conversation is the main source.
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
+1. Explore the repos to understand the current state of the code, if you haven't already. Use the words in `~/work/krane-fleet/GLOSSARY.md` throughout the spec, and respect the ADRs in `~/work/krane-fleet/docs/adr/` for the area you're touching.
 
 2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below, then publish it as a private Linear document: `save_document` with `private: true` and a title like "<Work> spec". Give me the link. It stays private until I share it.
 
 <spec-template>
 
@@ -67,6 +67,12 @@ A list of testing decisions that were made. Include:
 ## Out of Scope
 
 A description of the things that are out of scope for this spec.
+
+## Open Questions
+
+The open questions from `~/work/krane-fleet/features/<slug>/QUESTIONS.md`, grouped by who answers
+them, as that file groups them. Leave out the answered ones; their answers belong in the sections
+above. Omit this section when nothing is open.
 
 ## Further Notes
 

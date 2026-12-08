@@ -1,6 +1,6 @@
 ---
 name: to-tickets
-description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
+description: Break a spec, plan, or the current conversation into tracer-bullet tickets with blocking edges, published to Linear (team ENG) under one or more parent issues, each linking the private spec when there is one.
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,10 @@ disable-model-invocation: true
 
 Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Tickets are public: the whole team reads them. Write them so they stand on their own, and follow
+the Krane rule on keeping my private setup out of team tools. The one exception: when the tickets
+come from a spec made by `to-spec`, every ticket links it, for the agent that picks it up. With no
+spec, there's no link.
 
 ## Process
 
@@ -18,7 +21,7 @@ Work from whatever is already in the conversation context. If the user passes a 
 
 ### 2. Explore the codebase (optional)
 
-If you have not already explored the codebase, do so to understand the current state of the code. Ticket titles and descriptions should use the project's domain glossary vocabulary, and respect ADRs in the area you're touching.
+If you have not already explored the code, do so to understand its current state. Ticket titles and descriptions should use the words in `~/work/krane-fleet/GLOSSARY.md`, and respect the ADRs in `~/work/krane-fleet/docs/adr/` for the area you're touching. Don't name either file in a ticket.
 
 Look for opportunities to prefactor the code to make the implementation easier. "Make the change easy, then make the easy change."
 
@@ -41,7 +44,17 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 ### 4. Quiz the user
 
-Present the proposed breakdown as a numbered list. For each ticket, show:
+Then group the tickets under parent issues:
+
+1. **6 tickets or fewer:** one parent holds them all.
+2. **More than 6:** one parent per user-visible outcome ("Card shows the truth", "Edit settings
+   without the wizard"), each holding 6 tickets or fewer.
+3. **A slice that crosses repos** (a core-api change plus the web change that uses it) becomes its
+   own parent, with one sub-ticket per repo, the backend one blocking the frontend one.
+
+Blocking edges can cross parents.
+
+Present the proposed breakdown as a numbered list, grouped by parent when there are several. For each ticket, show:
 
 - **Title**: short descriptive name
 - **Blocked by**: which other tickets (if any) must complete first
@@ -52,40 +65,27 @@ Ask the user:
 - Does the granularity feel right? (too coarse / too fine)
 - Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
 - Should any tickets be merged or split further?
+- When there are several parents: is the grouping right?
 
 Iterate until the user approves the breakdown.
 
-### 5. Publish the tickets to the configured tracker
+### 5. Publish the tickets to Linear
 
-Publish the approved tickets. **How** depends on the tracker `/setup-matt-pocock-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
+Publish the approved tickets in Linear, team ENG:
 
-- **Local files** → write one file per ticket under `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01` in dependency order (blockers first). Each file's "Blocked by" lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
-- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket's blocking edges can reference real identifiers. Use the platform's native blocking relationship where it has one; otherwise set each ticket's "Blocked by" to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc's operation). Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
+1. **Parent issue first,** one per group when there are several. Unless I name an existing parent, create it: a plain title for the
+   work, and a short description that stands on its own (the problem, what we'll do, what's out
+   of scope). If there's a spec, add it as a link attachment (`links`, title "Spec").
+2. **One sub-issue per ticket,** in dependency order (blockers first), with `parentId` set to its
+   parent. Set blocking edges natively with `blockedBy`, so each ticket references real
+   identifiers. If there's a spec, add its link to each one too.
+3. No labels, assignee, cycle or estimate unless I ask.
 
 Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
 
-Do NOT close or modify any parent issue.
-
-<local-ticket-template>
-
-# <NN>: <Ticket title>
-
-**What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
-
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
-
-**Status:** ready-for-agent
-
-- [ ] Acceptance criterion 1
-- [ ] Acceptance criterion 2
-
-</local-ticket-template>
+Don't change an existing parent issue's title or description.
 
 <issue-template>
-
-## Parent (optional)
-
-The parent issue's title followed by its reference on the tracker.
 
 ## What to build
 
@@ -96,10 +96,6 @@ The end-to-end behaviour this ticket makes work, from the user's perspective, no
 - [ ] Criterion 1
 - [ ] Criterion 2
 
-## Blocked by
-
-- A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
-
 </issue-template>
 
-In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+Avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
