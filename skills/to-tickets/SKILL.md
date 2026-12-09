@@ -44,12 +44,18 @@ Give each ticket its **blocking edges**: the other tickets that must complete be
 
 ### 4. Quiz the user
 
+Each ticket changes exactly one repo. Title it `<repo>: <outcome>`, with the repo as one of
+`apps/web`, `apps/core`, `kai-api`, `core-api`, `platform`, `data-pipeline`, for example
+`core-api: data connections return their synced submittal count`. Split apps by package, since a
+bare "core" reads like core-api. Parent titles have no prefix, just the outcome.
+
 Then group the tickets under parent issues:
 
-1. **6 tickets or fewer:** one parent holds them all.
-2. **More than 6:** one parent per user-visible outcome ("Card shows the truth", "Edit settings
+1. **A single ticket:** no parent.
+2. **2 to 6 tickets:** one parent holds them all.
+3. **More than 6:** one parent per user-visible outcome ("Card shows the truth", "Edit settings
    without the wizard"), each holding 6 tickets or fewer.
-3. **A slice that crosses repos** (a core-api change plus the web change that uses it) becomes its
+4. **A slice that crosses repos** (a core-api change plus the web change that uses it) becomes its
    own parent, with one sub-ticket per repo, the backend one blocking the frontend one.
 
 Blocking edges can cross parents.
@@ -73,7 +79,7 @@ Iterate until the user approves the breakdown.
 
 Publish the approved tickets in Linear, team ENG:
 
-1. **Parent issue first,** one per group when there are several. Unless I name an existing parent, create it: a plain title for the
+1. **Parent issue first,** one per group when there are several, none for a single ticket. Unless I name an existing parent, create it: a plain title for the
    work, and a short description that stands on its own (the problem, what we'll do, what's out
    of scope). If there's a spec, add it as a link attachment (`links`, title "Spec").
 2. **One sub-issue per ticket,** in dependency order (blockers first), with `parentId` set to its
