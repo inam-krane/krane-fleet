@@ -266,6 +266,7 @@ class Watcher:
         self.events = 0
         self.required: set[str] | None = None
         self.prev_snapshot: list[tuple[str, str]] | None = None
+        self.no_check_polls = 0
         self.pr_files: dict[str, set[str]] = {}
 
     def load(self) -> Json | None:
@@ -384,7 +385,13 @@ class Watcher:
                 fail_lines.append(f"{label} failed: {name} {link}")
                 self.emit(f"fail:{head}:{name}:{link}", fail_lines[-1])
         watched = {name: c for name, c in checks.items() if bot_name(name) not in ADVISORY_BOTS}
-        gate_done = bool(gate) and all(bucket(n) != "pending" for n in gate)
+        # A PR with no checks at all is done once none have shown up for a few
+        # polls; checks register a few seconds after a push.
+        self.no_check_polls = 0 if checks else self.no_check_polls + 1
+        if gate:
+            gate_done = all(bucket(n) != "pending" for n in gate)
+        else:
+            gate_done = not checks and self.no_check_polls >= 3
         all_done = gate_done and all(c["bucket"] != "pending" for c in watched.values())
         # Checks appear a few seconds after a push. Two identical polls in a row
         # guard against calling a half-registered set of checks finished.
@@ -408,10 +415,10 @@ class Watcher:
         for review in reviews:
             login, is_bot = who(review)
             if is_bot:
-                body = comment["body"] or ""
+                body = review["body"] or ""
                 name = next((n for marker, n in WATCHED_BOT_COMMENTS.items() if marker in body), None)
                 if name:
-                    self.emit(f"botc:{comment['id']}:{digest(body)}", f"{name} on {short}: {snippet(body)} {comment['url']}")
+                    self.emit(f"botc:{review['id']}:{digest(body)}", f"{name} on {short}: {snippet(body)} {review['url']}")
                 continue
             if login in mine:
                 continue
