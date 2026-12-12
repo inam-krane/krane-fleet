@@ -34,7 +34,7 @@ It wraps `~/work/krane-fleet/worktrees/dev-server.sh`; it does not replace it.
 - **Never a raw port.** Always `http://wtN.lvh.me:8848`. Ports 518N/301N skip the proxy, so sign-in and API calls break and the result is wrong.
 - **Never run** web's visual-diff suite or a whole e2e suite locally (memory). A single targeted Playwright spec is the most, and only for states local data can't produce.
 - **Read-only by default.** If a check has to write, tell Inam what it will write before writing. Name every row `VERIFY-<id> …` and remove it through the app in cleanup.
-- **Credentials.** `~/work/krane-fleet/.env.verify` (`USERNAME`, `PASSWORD`) holds the super admin. Source it in a shell, never `cat` it, never print it, never let it reach a screenshot, video, message, PR or tool argument you can avoid.
+- **Credentials.** `~/work/krane-fleet/.env.verify` (`VERIFY_EMAIL`, `VERIFY_PASSWORD`) holds the super admin. Don't rename them to `USERNAME`: in zsh that's a built-in that always holds the logged-in user. Source it in a shell, never `cat` it, never print it, never let it reach a screenshot, video, message, PR or tool argument you can avoid.
 
 ## Launch
 
