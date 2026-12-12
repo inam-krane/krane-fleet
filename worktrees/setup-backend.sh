@@ -7,8 +7,8 @@ dst="${T3CODE_WORKTREE_PATH:?}"
 [ "$src" = "$dst" ] && { echo "Not a worktree, nothing to do."; exit 0; }
 
 case "$(basename "$src")" in
-  kai-api)       files=(.env .claude/settings.local.json); py=1 ;;
-  core-api)      files=(.env env/Makefile.override .claude/settings.local.json); py=0 ;;
+  kai-api)       files=(.env .claude/settings.local.json CLAUDE.local.md); py=1 ;;
+  core-api)      files=(.env env/Makefile.override .claude/settings.local.json CLAUDE.local.md); py=0 ;;
   data-pipeline) files=(.env.dagster .env.docintel .env.integrations env/Makefile.override .claude/settings.local.json); py=1 ;;
   *) echo "No setup defined for $(basename "$src")"; exit 0 ;;
 esac

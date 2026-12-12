@@ -7,7 +7,8 @@ dst="${T3CODE_WORKTREE_PATH:?}"
 [ "$src" = "$dst" ] && { echo "Not a worktree, nothing to do."; exit 0; }
 
 for f in packages/core/.env.local packages/core/.env.e2e.local packages/core/e2e/.env \
-         packages/core/e2e/.auth .claude/settings.local.json; do
+         packages/core/e2e/.auth packages/web/.env.development.local .claude/settings.local.json \
+         CLAUDE.local.md; do
   if [ -e "$src/$f" ] && [ ! -e "$dst/$f" ]; then
     mkdir -p "$dst/$(dirname "$f")"
     cp -r "$src/$f" "$dst/$f"
