@@ -62,7 +62,7 @@ The `:8848` proxy and the main apps checkout run from `~/work/krane-fleet/stack/
   comments, Slack, code comments, and docs in team repos. That covers my skills, fleet and
   krane-fleet, the glossary, ADRs, local scripts and slots, and any path under `~/work/krane-fleet`
   or `~/personal`. Write as if they don't exist. The one exception: tickets made from my private
-  spec in Linear link it, for the agent that picks them up.
+  spec in Linear, and my wrap-up comments on them, link it, for whoever picks up the work.
 - The local stack is shared by every open thread: one Postgres, one container per backend, one
   proxy. A change to shared data or a container affects all of them.
 

@@ -75,5 +75,32 @@ base at the branch below it. The user uses both. When you create a stack, use `g
 
 ## After it's open
 
-Give the user the PR link (or every link, bottom to top, for a stack). If they asked you to watch
-it, or to get it ready, continue with the `babysit-pr` skill.
+1. **Rename the thread** (T3 Code only). Call `t3_thread_update` with `action: "rename"` and a
+   title that says what the work did: `ENG-1234: <what changed>`. For a stack, the parent ticket
+   and the work as a whole.
+2. **Write the review guide** (T3 Code only). Call `write_pull_request_guides` for the PR, or for
+   every PR in the stack. It runs for a few minutes; don't wait for it.
+3. **Leave a wrap-up comment on the Linear ticket,** if the work has one. For a stack, on the
+   parent. See below.
+4. Give the user the PR link (or every link, bottom to top, for a stack), and say which of the
+   steps above ran. Outside T3 Code, or when a tool is missing, say that step was skipped. If they
+   asked you to watch the PR, or to get it ready, continue with the `babysit-pr` skill.
+
+### The wrap-up comment
+
+Write it for the person who picks up the next ticket, or who comes back in a few months to find
+out what happened here. They have never seen this thread. The PR description says what the diff
+does and the ticket says what was asked, so don't repeat either. Link them, and write only what
+exists nowhere else:
+
+- **Links:** the PR (or each PR in the stack), the spec if the work came from one, and the related
+  tickets.
+- **What it does now:** one or two sentences, in the words a user would use.
+- **Changed from the ticket:** where the work went differently from what the ticket asked, and
+  why. Leave it out if nothing changed.
+- **Decided on the way:** choices made while building that a later reader would wonder about.
+- **Next:** what's left, what the next ticket should know before it starts, and where to begin.
+
+Plain words, short sentences, no jargon and no filler, written through the `unslop` skill. A line
+that only restates the PR or the ticket comes out. The team reads Linear, so follow the Krane rule
+on keeping my private setup out of team tools; the spec link is the one exception.
