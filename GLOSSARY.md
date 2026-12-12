@@ -57,3 +57,26 @@ _Avoid_: Publish target, publishing connection
 A sync failure that fixes itself, like a rate limit, an outage or a network drop. On screen:
 "Retrying…", and the connection stays Connected.
 _Avoid_: Transient error (on screen), disconnect
+
+### Materials
+
+**Material log**:
+The screen that lists every material on a project: the table, its lenses, filters and grouping.
+Nav and page title both say "Material log". Route `materials`, core-api `inventory`, core module
+`inventory-v2`.
+_Avoid_: Procurement log (clashes with web's Procurement product), inventory, materials page
+
+**Material record**:
+One material's own full page, reached from the **material log**.
+_Avoid_: Material details page, item page
+
+**Quick view**:
+The side drawer that opens one material over the **material log** without leaving it (`peek` in
+the URL).
+_Avoid_: Peek (on screen), side panel, preview
+
+**Material port**:
+Moving the **material log**, **quick view** and **material record** from core to web until core's
+materials pages can be retired for `consolidated-shell` users. Out of it: import and reimport,
+outreach (including Record answer), and the lifecycle heatmap.
+_Avoid_: Migration (that's data), rewrite
