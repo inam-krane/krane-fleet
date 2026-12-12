@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Per-worktree dev servers for T3 threads: core (Next) and web (Vite) behind wtN.lvh.me.
-#   dev-server.sh start   claim a free slot (wt1-wt3), point .env.local at it, run core on 301N and web on 518N (foreground)
+#   dev-server.sh start [--slot wtN]   claim a free slot (wt1-wt3; or exactly wtN, failing if it's taken),
+#                         point .env.local at it, run core on 301N and web on 518N (foreground)
 #   dev-server.sh stop    stop this worktree's server and free its slot (T3 settle action)
 #   dev-server.sh status  list slots
 # start brings up the shared Caddy proxy (stack/Caddyfile) if it is down. Caddy then runs on its
@@ -50,7 +51,18 @@ case "${1:-start}" in
     fi
     ensure_proxy
     [ -n "$(docker ps -q 2>/dev/null)" ] || echo "Warning: no Docker containers running. The backends come from \`make up\` in platform; ask Inam."
+    want=""
+    [ "${2:-}" = --slot ] && want="${3:?usage: dev-server.sh start --slot wt1|wt2|wt3}"
     s=$(slot_of) || true
+    if [ -n "$want" ]; then
+      case " ${SLOTS[*]} " in *" $want "*) ;; *) echo "No slot named $want (use ${SLOTS[*]})"; exit 2 ;; esac
+      [ -n "$s" ] && [ "$s" != "$want" ] && { echo "This worktree already holds $s"; exit 1; }
+      f="$STATE/$want"
+      if [ -z "$s" ] && [ -f "$f" ] && alive "$(sed -n 's/^pgid=//p' "$f")"; then
+        echo "$want is taken by $(sed -n 's/^path=//p' "$f")"; exit 1
+      fi
+      s=$want
+    fi
     if [ -z "$s" ]; then
       for c in "${SLOTS[@]}"; do
         f="$STATE/$c"

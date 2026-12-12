@@ -1,0 +1,271 @@
+#!/usr/bin/env bash
+# verify: the repeatable steps of the verify-apps skill. Run it from inside the apps worktree you verify.
+#
+#   verify doctor [--project <name>]   is this slot worth driving? read-only; exit 1 if any check fails
+#   verify start                       start this worktree's slot (detached) and wait for it; idempotent
+#   verify warm <path>...              request slot paths until they answer, e.g. /home/ /home/projects/<id>/materials
+#   verify evidence <id>               create ~/work/krane-fleet/var/verify/<id>/ with a checks.md to fill in
+#   verify before start <id>           stop this slot, run origin/main from a temporary worktree in its place
+#   verify before stop <id>            stop the origin/main run, remove its worktree, restart this worktree's slot
+#   verify rows <prefix>               list materials and submittals whose name starts with <prefix> (test rows)
+#   verify cleanup <id> [<prefix>]     stop what this tool started, remove the temp worktree, check test rows are gone
+#
+# <id> is the ticket (eng-1234) or the branch name. Evidence under var/verify/<id>/ is never deleted.
+# The super admin login lives in ~/work/krane-fleet/.env.verify; this tool never reads or prints it.
+set -euo pipefail
+
+FLEET="$HOME/work/krane-fleet"
+DEV="$FLEET/worktrees/dev-server.sh"
+SETUP="$FLEET/worktrees/setup-apps.sh"
+SLOTS="$FLEET/var/slots"
+VAR="$FLEET/var/verify"
+STATE="$VAR/.runs"
+MAIN_APPS="$HOME/work/krane/apps"
+PLATFORM="$HOME/work/krane/platform"
+PG=(psql -h localhost -p 8001 -U postgres -d krane -XAt)
+export PGPASSWORD="${PGPASSWORD:-postgres}"
+
+mkdir -p "$VAR" "$STATE"
+
+wt="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+die() { echo "verify: $*" >&2; exit 1; }
+need_wt() {
+  [ -n "$wt" ] || die "run this from inside an apps worktree"
+  [ -f "$wt/packages/web/package.json" ] || die "$wt is not an apps checkout"
+  [ "$(git -C "$wt" rev-parse --git-dir)" != "$(git -C "$wt" rev-parse --git-common-dir)" ] \
+    || die "$wt is the main checkout. It runs on app.lvh.me from Inam's own stack; never drive or restart it from here."
+}
+slot_of() { { grep -lx "path=$1" "$SLOTS"/wt* 2>/dev/null || true; } | head -1 | xargs -r basename; }
+slot_url() { echo "http://$1.lvh.me:8848"; }
+key_of() { echo "$1" | tr '/' '-'; }
+code() { curl -s -m "${2:-10}" -o /dev/null -w '%{http_code}' "$1" || true; }
+
+ok=0
+pass() { printf '  ok    %s\n' "$*"; }
+fail() { printf '  FAIL  %s\n' "$*"; ok=1; }
+warn() { printf '  warn  %s\n' "$*"; }
+
+cmd_doctor() {
+  local project=""
+  while [ $# -gt 0 ]; do case "$1" in --project) project="${2:-}"; shift 2 ;; *) die "doctor: unknown arg $1" ;; esac; done
+  need_wt
+  echo "doctor for $wt ($(git -C "$wt" rev-parse --abbrev-ref HEAD) @ $(git -C "$wt" rev-parse --short HEAD))"
+
+  if ss -ltnp 2>/dev/null | grep ':8848 ' | grep -q '"caddy"'; then pass "proxy: caddy on :8848"
+  elif ss -ltn | grep -q ':8848 '; then fail "proxy: :8848 is taken by something other than caddy"
+  else fail "proxy: nothing on :8848 (verify start brings it up)"; fi
+
+  local s; s="$(slot_of "$wt")"
+  if [ -z "$s" ]; then
+    fail "slot: this worktree holds no slot (run: verify start)"
+  else
+    local pg; pg="$(sed -n 's/^pgid=//p' "$SLOTS/$s")"
+    if kill -0 "$pg" 2>/dev/null; then pass "slot: $s serves this worktree ($(slot_url "$s"))"
+    else fail "slot: $s points here but its process group $pg is dead (verify start)"; fi
+    local u; u="$(slot_url "$s")"
+    local hc cc; hc="$(code "$u/home/" 60)"; cc="$(code "$u/core/api/health" 180)"
+    [ "$hc" = 200 ] && pass "slot answers: $u/home/ 200" || fail "slot answers: $u/home/ -> $hc"
+    # Next's basePath health route may not exist; any non-5xx answer proves core is up.
+    case "$cc" in 2*|3*|4*) pass "slot answers: $u/core -> $cc" ;; *) fail "slot answers: $u/core -> $cc" ;; esac
+    if curl -s -m 30 "$u/home/" | grep -q '/home/src/main.tsx'; then pass "slot serves Vite dev for web"
+    else warn "slot /home/ did not look like Vite dev output"; fi
+    local base; base="$(sed -n 's/^NEXT_PUBLIC_BASE_URL=//p' "$wt/packages/core/.env.local" 2>/dev/null)"
+    [ "$base" = "$u" ] && pass "core .env.local base URL is $u" || fail "core .env.local NEXT_PUBLIC_BASE_URL=$base, expected $u"
+  fi
+
+  local envf="$wt/packages/web/.env.development.local"
+  if [ ! -f "$envf" ]; then fail "web env: $envf missing (run setup-apps.sh, see SKILL.md)"
+  elif grep -qx 'VITE_AUTH_ENABLED=true' "$envf"; then pass "web env: .env.development.local present, auth on"
+  else fail "web env: .env.development.local lacks VITE_AUTH_ENABLED=true (stub user gets 401 everywhere)"; fi
+  [ -f "$wt/packages/core/.env.local" ] && pass "core env: .env.local present" || fail "core env: packages/core/.env.local missing"
+  [ -d "$wt/node_modules" ] && pass "deps: node_modules present" || fail "deps: node_modules missing (setup-apps.sh)"
+
+  local name url c
+  local direct p
+  for pair in "iam|iam.lvh.me:8848|localhost:4444|/api/v1/auth/jwks" "core-api|core.lvh.me:8848|localhost:8850|/health" \
+              "kai-api|kai.lvh.me:8848|localhost:8888|/health" "procurement|proc.lvh.me:8848|localhost:8000|/api/health"; do
+    IFS='|' read -r name url direct p <<<"$pair"; c="$(code "http://$url$p")"
+    if [ "$c" = 200 ]; then pass "backend $name healthy through the proxy"
+    elif [ "$(code "http://$direct$p")" = 200 ]; then fail "backend $name: up on $direct but not through the proxy ($url -> $c)"
+    else fail "backend $name: down ($direct$p). Backends come from make up in platform; ask Inam"; fi
+  done
+
+  if ! "${PG[@]}" -c 'select 1' >/dev/null 2>&1; then
+    fail "database: cannot reach the platform Postgres on localhost:8001"
+  else
+    local files applied pending
+    files="$(ls "$PLATFORM/packages/db/migrations" | sed 's/\.[tj]s$//' | sort)"
+    applied="$("${PG[@]}" -c 'select name from public.migrations' | sed 's/\.[tj]s$//' | sort)"
+    pending="$(comm -23 <(echo "$files") <(echo "$applied"))"
+    if [ -z "$pending" ]; then pass "migrations: all $(echo "$files" | wc -l) in $PLATFORM are applied"
+    else fail "migrations: $(echo "$pending" | wc -l) pending, first: $(echo "$pending" | head -1) (stack/sync-stack.sh runs them; ask Inam)"; fi
+    if git -C "$PLATFORM" rev-parse -q --verify origin/main >/dev/null; then
+      local behind; behind="$(git -C "$PLATFORM" diff --name-only --diff-filter=A HEAD origin/main -- packages/db/migrations | wc -l)"
+      [ "$behind" = 0 ] || warn "migrations: platform checkout is $behind migration file(s) behind its last-fetched origin/main"
+    fi
+    if [ -n "$project" ]; then
+      local row
+      row="$("${PG[@]}" -F'|' -c "select p.project_id, p.project_timezone,
+          (select count(*) from core.material m where m.project_id=p.project_id and m.deleted_at is null),
+          (select count(*) from core.submittal s where s.project_id=p.project_id and s.deleted_at is null),
+          (select count(*) from core.data_source_location d where d.project_id=p.project_id and d.deleted_at is null),
+          (select count(*) from agent.autolog_run a where a.project_id=p.project_id),
+          (select count(*) from agent.submittal_review_run r where r.project_id=p.project_id)
+        from core.project p where p.project_name ilike '%' || \$\$$project\$\$ || '%' and not coalesce(p.is_archived,false)
+        order by p.project_name limit 1")"
+      if [ -z "$row" ]; then fail "project: none matches '$project'"
+      else
+        IFS='|' read -r pid tz mats subs conns runs reviews <<<"$row"
+        pass "project: $pid ($tz) materials=$mats submittals=$subs connections=$conns autolog_runs=$runs review_runs=$reviews"
+        [ $((mats + subs + conns + runs)) -gt 0 ] || fail "project: '$project' exists but has no data"
+      fi
+    fi
+  fi
+  [ $ok = 0 ] && echo "doctor: worth driving" || echo "doctor: NOT worth driving, fix the FAIL lines first"
+  return $ok
+}
+
+# Starts dev-server.sh for a checkout, detached, and records that verify started it.
+start_slot() {
+  local dir="$1" key="$2" want="${3:-}" log="$VAR/.runs/$2.devserver.log"
+  local s; s="$(slot_of "$dir")"
+  if [ -n "$s" ] && kill -0 "$(sed -n 's/^pgid=//p' "$SLOTS/$s")" 2>/dev/null; then
+    echo "$dir already runs in $s: $(slot_url "$s")"; return 0
+  fi
+  local args=(start); [ -n "$want" ] && args+=(--slot "$want")
+  ( cd "$dir" && T3CODE_WORKTREE_PATH="$dir" setsid "$DEV" "${args[@]}" >"$log" 2>&1 </dev/null & )
+  for _ in $(seq 60); do
+    s="$(slot_of "$dir")"; [ -n "$s" ] && break; sleep 1
+  done
+  [ -n "$s" ] || { tail -20 "$log"; die "dev-server.sh did not claim a slot for $dir (log: $log)"; }
+  echo "$dir" >"$STATE/$key.started"
+  echo "started $s for $dir: $(slot_url "$s") (log: $log)"
+  wait_up "$(slot_url "$s")"
+}
+
+wait_up() {
+  local u="$1"
+  echo "waiting for $u/home/ (cold start can take a minute)"
+  for _ in $(seq 90); do [ "$(code "$u/home/" 5)" = 200 ] && { echo "up: $u"; return 0; }; sleep 2; done
+  die "$u/home/ did not answer within 3 minutes"
+}
+
+cmd_start() { need_wt; start_slot "$wt" "$(key_of "$(git -C "$wt" rev-parse --abbrev-ref HEAD)")"; }
+
+cmd_warm() {
+  need_wt
+  local s; s="$(slot_of "$wt")"; [ -n "$s" ] || die "no slot for this worktree (verify start)"
+  local u; u="$(slot_url "$s")"
+  [ $# -gt 0 ] || set -- /home/
+  # Vite transforms modules on first request; pulling the entry and client warms the dep optimizer.
+  for p in /home/@vite/client /home/src/main.tsx "$@"; do
+    local t0=$SECONDS c; c="$(code "$u$p" 120)"
+    echo "$c ${p} ($((SECONDS - t0))s)"
+  done
+  echo "warm. The first browser load still compiles route chunks: wait up to 60s for its heading."
+}
+
+cmd_evidence() {
+  local id="${1:?usage: verify evidence <ticket-or-branch>}" d
+  d="$VAR/$(key_of "$id")"; mkdir -p "$d"
+  if [ ! -f "$d/checks.md" ]; then
+    cat >"$d/checks.md" <<EOF
+# Verification: $id
+
+- Branch: $(git -C "${wt:-.}" rev-parse --abbrev-ref HEAD 2>/dev/null) @ $(git -C "${wt:-.}" rev-parse --short HEAD 2>/dev/null)
+- Date: $(TZ=Asia/Colombo date '+%b %-d, %-I:%M %p')
+- Slot URL:
+- Signed in as: super admin, impersonating <user> (<role>) in <org>
+- Project:
+- Flags:
+
+## Checked
+
+- [ ] <journey step> -> <what was seen> (<file>)
+
+## Not checked, and why
+
+## Console errors
+EOF
+  fi
+  echo "$d"
+}
+
+cmd_before() {
+  need_wt
+  local action="${1:?usage: verify before start|stop <id>}" id="${2:?usage: verify before start|stop <id>}"
+  local key; key="$(key_of "$id")"
+  local tmp="$VAR/.worktrees/$key-main"
+  case "$action" in
+    start)
+      git -C "$wt" fetch -q origin main
+      if [ ! -d "$tmp" ]; then
+        mkdir -p "$(dirname "$tmp")"
+        git -C "$wt" worktree add --detach "$tmp" origin/main >/dev/null
+        echo "$tmp" >"$STATE/$key.tmpworktree"
+        T3CODE_PROJECT_ROOT="$MAIN_APPS" T3CODE_WORKTREE_PATH="$tmp" bash "$SETUP" | tail -3
+      fi
+      local ours; ours="$(slot_of "$wt")"
+      [ -n "$ours" ] && { (cd "$wt" && "$DEV" stop); echo "$ours" >"$STATE/$key.slot"; }
+      start_slot "$tmp" "$key-main" "$ours"
+      ;;
+    stop)
+      if [ -d "$tmp" ]; then
+        (cd "$tmp" && T3CODE_WORKTREE_PATH="$tmp" "$DEV" stop) || true
+        git -C "$wt" worktree remove --force "$tmp" && echo "removed $tmp"
+      fi
+      local back=""; [ -f "$STATE/$key.slot" ] && back="$(cat "$STATE/$key.slot")"
+      rm -f "$STATE/$key.tmpworktree" "$STATE/$key-main.started" "$STATE/$key.slot"
+      start_slot "$wt" "$(key_of "$(git -C "$wt" rev-parse --abbrev-ref HEAD)")" "$back"
+      ;;
+    *) die "usage: verify before start|stop <id>" ;;
+  esac
+}
+
+cmd_rows() {
+  local prefix="${1:?usage: verify rows <prefix>}"
+  [ ${#prefix} -ge 6 ] || die "prefix too short; test rows use VERIFY-<id>"
+  "${PG[@]}" -F' | ' -c "select 'material', material_id, description, project_id from core.material
+      where deleted_at is null and description like \$\$$prefix\$\$ || '%'
+    union all
+    select 'submittal', submittal_id, title, project_id from core.submittal
+      where deleted_at is null and title like \$\$$prefix\$\$ || '%'"
+}
+
+cmd_cleanup() {
+  need_wt
+  local id="${1:?usage: verify cleanup <id> [<prefix>]}" key; key="$(key_of "$id")"
+  local tmp="$VAR/.worktrees/$key-main"
+  if [ -d "$tmp" ]; then
+    (cd "$tmp" && T3CODE_WORKTREE_PATH="$tmp" "$DEV" stop) || true
+    git -C "$wt" worktree remove --force "$tmp" && echo "removed temp worktree $tmp"
+  fi
+  rm -f "$STATE/$key.tmpworktree" "$STATE/$key-main.started" "$STATE/$key.slot"
+  local bkey; bkey="$(key_of "$(git -C "$wt" rev-parse --abbrev-ref HEAD)")"
+  if [ -f "$STATE/$bkey.started" ]; then
+    (cd "$wt" && "$DEV" stop); rm -f "$STATE/$bkey.started"
+  else
+    echo "slot left running: verify did not start it"
+  fi
+  git -C "$wt" worktree prune
+  if [ -n "${2:-}" ]; then
+    local left; left="$(cmd_rows "$2")"
+    if [ -n "$left" ]; then echo "test rows still present, remove them through the app:"; echo "$left"; ok=1
+    else echo "no test rows left with prefix $2"; fi
+  fi
+  local d="$VAR/$key"
+  [ -d "$d" ] && echo "evidence kept: $d ($(find "$d" -type f | wc -l) files)"
+  echo "close this run's browser tabs with t3_preview_close if not done"
+  return $ok
+}
+
+case "${1:-}" in
+  doctor) shift; cmd_doctor "$@" ;;
+  start) shift; cmd_start ;;
+  warm) shift; cmd_warm "$@" ;;
+  evidence) shift; cmd_evidence "$@" ;;
+  before) shift; cmd_before "$@" ;;
+  rows) shift; cmd_rows "$@" ;;
+  cleanup) shift; cmd_cleanup "$@" ;;
+  *) sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+esac
