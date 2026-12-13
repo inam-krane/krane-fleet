@@ -125,8 +125,10 @@ user, and ask before closing the PR unless closure was explicitly authorized.
 
 If nothing has changed, stay quiet rather than posting filler comments. Stop
 when `pr-wait` exits 0, or in T3 Code when the merge gate passes on the latest
-head. Merge only when the user explicitly requested it;
-otherwise report that the PR is ready. Right before a merge, run `git fetch` and
+head. When it's ready, in T3 Code, call `write_pull_request_guides` for the PR (or every PR in
+the stack), so the guide covers the final state, review fixes included. If the work has a Linear ticket, post
+the wrap-up comment then too, as the `file-pr` skill describes. Merge only when the user
+explicitly requested it; otherwise report that the PR is ready. Right before a merge, run `git fetch` and
 check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
 that landed after the last green run touch this PR's files. Rebase, push, and
 wait for green again.

@@ -78,10 +78,13 @@ base at the branch below it. The user uses both. When you create a stack, use `g
 1. **Rename the thread** (T3 Code only). Call `t3_thread_update` with `action: "rename"` and a
    title that says what the work did: `ENG-1234: <what changed>`. For a stack, the parent ticket
    and the work as a whole.
-2. **Write the review guide** (T3 Code only). Call `write_pull_request_guides` for the PR, or for
-   every PR in the stack. It runs for a few minutes; don't wait for it.
+2. **Write the review guide** (T3 Code only), unless the user asked you to babysit the PR: then
+   `babysit-pr` writes it once the PR is ready, so it covers the fixes made after review. Call
+   `write_pull_request_guides` for the PR, or for every PR in the stack. It runs for a few
+   minutes; don't wait for it.
 3. **Leave a wrap-up comment on the Linear ticket,** if the work has one. For a stack, on the
-   parent. See below.
+   parent. See below. If the user asked you to babysit the PR, `babysit-pr` posts it once the PR
+   is ready instead, so it describes the final state.
 4. Give the user the PR link (or every link, bottom to top, for a stack), and say which of the
    steps above ran. Outside T3 Code, or when a tool is missing, say that step was skipped. If they
    asked you to watch the PR, or to get it ready, continue with the `babysit-pr` skill.
