@@ -8,6 +8,13 @@ description: Monitor a pull request through review and CI. Use when the user ask
 Reviews come from teammates and the Codex review bot. Codex is helpful, even if
 it isn't always right, and it doesn't review every push.
 
+## Three Codex rounds at most
+
+Codex reviews again after every push you make for it, and can keep finding new
+nits. Handle at most three rounds of Codex review: a round is reading its new
+comments and pushing fixes for the real ones. After the third, stop asking for
+more (no `@codex review`), answer what's left with a reply, and move on.
+
 ## Waiting
 
 Never write your own watcher, polling loop, or `sleep` loop. Use one watcher
