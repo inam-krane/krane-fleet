@@ -65,8 +65,8 @@ if [ $DRY = 0 ]; then
        up $b --no-deps --exit-code-from migration migration) && note "platform" "migrations ran"
   fi
   if [[ "${NEED[kai-api]:-}" == *rebuild* ]]; then
-    (cd "$KRANE/kai-api" && GITHUB_TOKEN="$(gh auth token)" run docker compose build kai-api docintel-worker docintel-worker-heavy \
-       && run docker compose up -d kai-api docintel-worker docintel-worker-heavy) && note "kai-api" "image rebuilt and restarted"
+    (cd "$KRANE/kai-api" && GITHUB_TOKEN="$(gh auth token)" run docker compose build kai-api \
+       && run docker compose up -d kai-api) && note "kai-api" "image rebuilt and restarted"
   fi
   if [[ "${NEED[core-api]:-}" == *rebuild* ]]; then
     (cd "$KRANE/core-api" && run docker compose -f docker-compose.yml up -d --build) && note "core-api" "image rebuilt and restarted"
@@ -82,7 +82,7 @@ if [ $DRY = 0 ]; then
     (cd "$KRANE/apps" && fnm use --install-if-missing >/dev/null && run pnpm install --frozen-lockfile --prefer-offline) \
       && note "apps" "pnpm install done. Restart ~/work/krane-fleet/stack/up.sh to pick it up"
   fi
-  [[ "${NEED[platform]:-}" == *compose-changed* ]] && note "platform" "dev/docker-compose.yml changed. Consider 'make up' to apply"
+  [[ "${NEED[platform]:-}" == *compose-changed* ]] && note "platform" "dev/docker-compose.yml changed. Consider 'make up-db up-events up-storage up-core-services' to apply (skips the parked docintel workers)"
 fi
 
 echo; echo "Sync stack $( [ $DRY = 1 ] && echo '(dry run)' ) $(date '+%Y-%m-%d %H:%M')"
