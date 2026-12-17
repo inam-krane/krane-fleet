@@ -58,6 +58,9 @@ The `:8848` proxy and the main apps checkout run from `~/work/krane-fleet/stack/
 - My glossary and ADRs are private, at the krane-fleet root: `GLOSSARY.md` and `docs/adr/`.
   Never create a `GLOSSARY.md` or `docs/adr/` inside a Krane repo. The team's ADRs are a
   separate set, in `krane-docs/adr/`.
+- Learning a Krane topic with `/teach` (how the work runs in real life, materials vs
+  procurement): the workspace is `~/work/krane-fleet/learn/<topic>/`, and its glossary is the
+  krane-fleet `GLOSSARY.md`, not a new one per topic.
 - Never mention my private setup in anything the team sees: PRs, commits, Linear tickets and
   comments, Slack, code comments, and docs in team repos. That covers my skills, fleet and
   krane-fleet, the glossary, ADRs, local scripts and slots, and any path under `~/work/krane-fleet`
