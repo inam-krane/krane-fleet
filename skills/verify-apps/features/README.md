@@ -34,8 +34,9 @@ Counts change; trust `verify doctor --project` over this table.
 
 ## Gotchas that apply everywhere
 
-- **IAM login page is broken in the shared container (Dec 12, 2026).** `iam.lvh.me:8848/login` shows "Auth UI assets missing / Build the auth UI bundle to serve this page." The IAM admin (`/admin`, where Impersonate lives) is the same bundle. Fixing it means rebuilding the iam-service image: shared, so ask Inam.
-- **`.env.verify` username is not an email.** IAM's `POST /api/v1/auth/sign-in/email` answers `INVALID_EMAIL` and there is no username sign-in (404). The file needs the super admin's email. Until both are fixed, verify read-only with the default profile's existing session.
+- **IAM auth UI lives on disk, not in the image (fixed Dec 14, 2026).** The container mounts `~/work/krane/iam-service/web/dist`. "Auth UI assets missing" means that folder is stale: `cd ~/work/krane/iam-service/web && bun install --frozen-lockfile && bun run build` (an old root-owned `dist` needs `sudo rm -rf dist` first). An image rebuild does not fix it.
+- **Signing in without exposing the login.** `.env.verify` now holds an email and works. Serve it once from a 127.0.0.1 helper with CORS for `http://iam.lvh.me:8848`, and have the incognito tab on `iam.lvh.me` fetch it and POST `/api/v1/auth/sign-in/email`, so the values never enter a message or tool argument.
+- **Impersonation needs a fresh web token.** IAM's Impersonate switches its session, but web keeps the old user in the `krane-iam.access_token` cookie. In the incognito tab, expire that cookie (`Max-Age=0; path=/; domain=.lvh.me`) and reload; the account menu then names the impersonated user. Stop with `POST /api/v1/auth/admin/stop-impersonating` from an `iam.lvh.me/api/...` page (`/login` redirects a signed-in tab away).
 - **Default profile = Inam's session.** Signing in or impersonating there swaps the `.lvh.me` cookies for every app Inam has open. Use `profileId: "incognito"` for anything but read-only checks.
 - **Dates are in America/Chicago.** For a date bug, compare against the project time zone, not the laptop's (Asia/Colombo).
 - **Two copies.** Materials, submittals, AutoLog, submittal review and data connections also exist in core (`/core/projects/<id>/...`). A bug fixed in one copy is usually in the other; say which copy you verified.
