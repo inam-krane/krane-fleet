@@ -43,7 +43,7 @@ It dates from July 2026, so trust the code where they disagree. The facts it lac
 | iam-service (Bun)                 | `iam.lvh.me:8848`                                                                                                                         | Helm chart in `helm-apps`, synced by Argo CD                                      |
 | procurement (Python API)          | `proc.lvh.me:8848`, only after `make up-procurement` in platform                                                                          | Helm chart in `helm-apps`, synced by Argo CD                                      |
 | data-pipeline (Dagster)           | only on demand: `make up-integrations` in platform                                                                                        | `helm-apps/data-pipeline`                                                         |
-| platform                          | `make up` here starts the shared stack: one Postgres for every service, NATS, MinIO, iam-service, core-api, kai-api, the docintel workers | its migrations run as a Helm pre-upgrade hook, so green CI does not mean they ran |
+| platform                          | `make up` here starts the shared stack: one Postgres for every service, NATS, MinIO, iam-service, core-api, kai-api, the docintel workers. I run `make up-db up-events up-storage up-core-services` instead: docintel is switched off in every environment and nothing needs it | its migrations run as a Helm pre-upgrade hook, so green CI does not mean they ran |
 
 The `:8848` proxy and the main apps checkout run from `~/work/krane-fleet/stack/up.sh`.
 
@@ -105,8 +105,9 @@ works from inside the checkout or worktree it acts on.
 
 ## Krane conventions
 
-- GitHub org `krane-tech`. Use `gh` as `inam-krane` (`GH_TOKEN=$(gh auth token --user
-inam-krane)`). The active account may be my personal one.
+- GitHub org `krane-tech`. Use plain `gh`; its active account is `inam-krane`. Check with
+  `gh api user --jq .login`, and if it says anything else, run `gh auth switch --user inam-krane`.
+  Never `gh auth token --user ...` or `gh auth status`: on WSL both stall on the system keyring.
 - Tickets are in Linear (`ENG-`, `PLAT-` and other team keys). My branches are
   `inam/eng-<id>`, with a suffix for a second branch on the same ticket.
 - Commit messages and PR titles are one conventional-commit line with the ticket:

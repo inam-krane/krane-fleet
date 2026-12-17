@@ -33,8 +33,9 @@ does not use this repo.
   thread loses it for a moment. Before such a test, say what will restart and wait for my OK.
 - The agent shell is zsh, which does not split `$VAR` into words. Loop over lists in a bash
   script or `bash -c`.
-- Scripts get the GitHub token with `gh auth token --user inam-krane`. The active gh account
-  can be my personal one.
+- Scripts use plain `gh` and `gh auth token`, so the active gh account must be inam-krane. Never
+  use `gh auth token --user ...`: on WSL it waits on the system keyring and times out. Check with
+  `gh api user --jq .login`.
 
 ## Rules
 
