@@ -1,0 +1,204 @@
+/* Shared stylesheet for every lesson and reference page in this workspace.
+   Palette matches the diagram-design default skin so inline diagrams sit on the same paper. */
+
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap");
+
+:root {
+  --paper: #f5f5f5;
+  --paper-2: #ececec;
+  --card: #ffffff;
+  --ink: #2d3142;
+  --muted: #4f5d75;
+  --soft: #5a6580;
+  --rule: rgba(45, 49, 66, 0.12);
+  --accent: #bf4520;
+  --accent-tint: rgba(191, 69, 32, 0.08);
+  --good: #2f6b3f;
+  --good-tint: rgba(47, 107, 63, 0.09);
+  --bad: #a3302a;
+  --bad-tint: rgba(163, 48, 42, 0.08);
+  --serif: "Source Serif 4", Georgia, serif;
+  --display: "Instrument Serif", Georgia, serif;
+  --sans: "Geist", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+  --measure: 40rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+main { max-width: var(--measure); margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+
+/* Wide blocks (diagrams, tables) may break out of the text column. */
+.wide { width: min(72rem, calc(100vw - 3rem)); margin-left: 50%; transform: translateX(-50%); }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.5rem;
+}
+
+h1, h2, h3 { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; line-height: 1.15; }
+h1 { font-size: 2.75rem; margin: 0 0 1rem; }
+h2 { font-size: 1.9rem; margin: 3.5rem 0 0.75rem; }
+h3 { font-size: 1.35rem; margin: 2rem 0 0.5rem; }
+
+.lede { font-size: 1.25rem; color: var(--muted); margin-top: 0; }
+
+a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent); }
+
+code, .mono { font-family: var(--mono); font-size: 0.85em; background: var(--paper-2); padding: 0.05em 0.35em; border-radius: 3px; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
+
+/* Citations: small superscript-style links after a claim. */
+.cite { font-family: var(--sans); font-size: 0.7rem; vertical-align: super; text-decoration: none; color: var(--accent); margin-left: 0.1em; }
+
+/* A quoted line from a client call or a source document. */
+.callquote {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  border-left: 3px solid var(--accent);
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+}
+
+/* Verbatim excerpt from a real spec or drawing note. */
+.excerpt {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  white-space: pre;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+.excerpt .source { display: block; margin-top: 0.75rem; font-family: var(--sans); font-size: 0.75rem; color: var(--soft); white-space: normal; }
+
+/* Margin-style aside (Tufte sidenote on wide screens, inline note on narrow). */
+.aside {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.5rem;
+  margin: 1rem 0;
+}
+@media (min-width: 1100px) {
+  .aside { float: right; clear: right; width: 15rem; margin: 0 -18rem 1rem 0; }
+}
+
+table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 0.88rem; line-height: 1.45; margin: 1.25rem 0; }
+th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+figure { margin: 2rem 0; }
+figcaption { font-family: var(--sans); font-size: 0.82rem; color: var(--soft); margin-top: 0.5rem; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.diagram-container svg { width: 100%; display: block; }
+
+/* Numbered walk-through steps. */
+ol.steps { list-style: none; counter-reset: step; padding: 0; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 2.5rem; margin-bottom: 1.1rem; }
+ol.steps > li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0.15rem;
+  width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  border: 1px solid var(--ink);
+  font-family: var(--mono); font-size: 0.75rem;
+  display: grid; place-items: center;
+}
+ol.steps > li strong { font-family: var(--sans); font-weight: 600; }
+
+/* The single goal at the top of a lesson. */
+.goal {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--ink);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  margin: 1.5rem 0;
+}
+.goal b { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); display: block; font-weight: 500; margin-bottom: 0.25rem; }
+
+/* Footer blocks: read next, ask me, next lesson. */
+.box { font-family: var(--sans); font-size: 0.95rem; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1rem 0; }
+.box.accent { border-color: var(--accent); background: var(--accent-tint); }
+.box h3 { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.4rem; font-weight: 500; }
+.box p { margin: 0.25rem 0; }
+
+nav.crumbs { font-family: var(--sans); font-size: 0.82rem; color: var(--soft); margin-bottom: 2.5rem; }
+nav.crumbs a { color: var(--soft); }
+
+/* ---------- Quiz and drill (driven by assets/quiz.js) ---------- */
+.quiz, .drill {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1rem 1.25rem 1.1rem;
+  margin: 1.25rem 0;
+}
+.quiz .q, .drill .q { font-weight: 600; margin: 0 0 0.75rem; }
+.quiz .q .n, .drill .q .n { font-family: var(--mono); font-weight: 400; color: var(--muted); margin-right: 0.4rem; }
+.quiz ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+/* .quiz.inline lays short one-word options out in a row. */
+.quiz.inline ol { grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); }
+.quiz button.opt {
+  width: 100%; text-align: left; font: inherit; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--rule); border-radius: 5px;
+  padding: 0.55rem 0.8rem; cursor: pointer;
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+.quiz button.opt:hover:not(:disabled) { border-color: var(--ink); }
+.quiz button.opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.quiz button.opt:disabled { cursor: default; }
+.quiz button.opt.right { border-color: var(--good); background: var(--good-tint); }
+.quiz button.opt.wrong { border-color: var(--bad); background: var(--bad-tint); }
+.quiz .why, .drill .why { margin: 0.75rem 0 0; color: var(--muted); line-height: 1.5; }
+.quiz .why b, .drill .why b { color: var(--ink); }
+.drill input {
+  font: inherit; font-family: var(--mono); width: 7rem; padding: 0.45rem 0.6rem;
+  border: 1px solid var(--rule); border-radius: 5px; background: var(--paper); color: var(--ink);
+}
+.drill button.check {
+  font: inherit; margin-left: 0.5rem; padding: 0.45rem 0.9rem; border-radius: 5px;
+  border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer;
+}
+.drill.right input { border-color: var(--good); background: var(--good-tint); }
+.drill.wrong input { border-color: var(--bad); background: var(--bad-tint); }
+.score { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) { .quiz button.opt { transition: none; } }
+
+@media print {
+  body { background: #fff; font-size: 10.5pt; }
+  main { max-width: none; padding: 0; }
+  .wide { width: 100%; margin-left: 0; transform: none; }
+  .aside { float: none; width: auto; margin: 0.5rem 0; }
+  .quiz, .drill, nav.crumbs { break-inside: avoid; }
+  a { text-decoration: none; }
+  h2 { break-after: avoid; }
+}

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Working dates backwards</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <script src="../assets/quiz.js" defer></script>
+</head>
+<body>
+<main>
+
+<nav class="crumbs">Material stages · <a href="0001-the-six-stages.html">Lesson 1</a> · <a href="../reference/date-chain.html">Cheat sheet</a> · <a href="../reference/material-stages.html">Stages cheat sheet</a> · <a href="../../../GLOSSARY.md">Glossary</a></nav>
+
+<p class="eyebrow">Lesson 2 · about 15 minutes</p>
+<h1>Working dates backwards</h1>
+<p class="lede">Every date Krane shows on a material comes from one date in the schedule, minus a few gaps. Learn the chain, and you can check any date on screen and explain why a material turned red.</p>
+
+<div class="goal"><b>By the end you can</b>Take an install date, a lead time and the project's settings, work out order by, approve by, submit by and submittal due, and say whether Krane shows the material as on track, at risk or critical today.</div>
+
+<h2>Warm-up: lesson 1, from memory</h2>
+<p>Don't scroll back.</p>
+
+<div class="quiz inline" data-answer="3">
+  <p class="q">Which stage holds the one hard gate before anything is made?</p>
+  <ol><li>Sourcing</li><li>Fabrication</li><li>Submittals</li><li>Delivery</li></ol>
+  <p class="why"><b>Submittals.</b> Nothing is released to fabricate until the A/E approves.</p>
+</div>
+
+<div class="quiz" data-answer="2">
+  <p class="q">The glazing sub buys the storefront. Its shop drawings are under review, and nobody has entered an ordered date. What does Krane show?</p>
+  <ol>
+    <li>Submittals, because review is running</li>
+    <li>Sourcing, because nothing ended it</li>
+    <li>Fabrication, because the PO exists</li>
+    <li>Delivery, because nothing else applies</li>
+  </ol>
+  <p class="why"><b>Sourcing.</b> A sub-bought item never gets an award, so Sourcing only ends with an ordered date.</p>
+</div>
+
+<div class="quiz" data-answer="4">
+  <p class="q">Substantial completion means…</p>
+  <ol>
+    <li>the last delivery arrived on site</li>
+    <li>every warranty has been handed over</li>
+    <li>the final payment has gone out</li>
+    <li>it's usable, only punch items left</li>
+  </ol>
+  <p class="why"><b>Usable, with only punch-list items left.</b> Closeout runs from it; final completion comes later.</p>
+</div>
+
+<h2>The real world already does this</h2>
+<p>Nobody plans a material forwards (“the sub will send drawings in March, so…”). A PE starts from the day the material must be in place and walks back. Northwestern's submittal procedures section asks the contractor for exactly that: a submittal schedule “arranged in chronological order by dates required by construction schedule,” including “time required for review, ordering, manufacturing, fabrication, and delivery.”<a class="cite" href="#s1">1</a></p>
+<p>The same section tells the contractor to allow <strong>15 days</strong> for each review and 15 more for each resubmittal, and says no extra contract time is granted for submittals sent too late.<a class="cite" href="#s1">1</a> A late submittal is the contractor's problem, which is why PEs care about these dates.</p>
+<p>A GC's procurement log carries the result as columns: date required on site, lead time, required order date.<a class="cite" href="#s2">2</a> On a hospital-job call, a customer put the whole chain in one breath:<a class="cite" href="#c1">C1</a></p>
+<p class="callquote">“I need it by this date, so therefore I need the submittal approved by this date, so therefore I need to get the submittal by this date.”</p>
+
+<h2>The chain in Krane</h2>
+
+<figure class="wide" style="max-width:60rem">
+<div class="diagram-container">
+<svg style="min-width:920px" viewBox="0 0 920 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chain-title chain-desc">
+<title id="chain-title">The storefront's dates, worked backwards</title>
+<desc id="chain-desc">Starting from the install activity on Sep 14, 2027, Krane subtracts a 28-day buffer to get required on site, 98 days of lead time to get order by, 5 days of review to get submit by and 5 days of creation to get the submittal due date; slack is the days from today to order by.</desc>
+<defs><marker id="chn-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="40" y="28" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">WORK BACKWARDS FROM THE INSTALL DATE · NOT TO SCALE</text>
+<line x1="854" y1="120" x2="708" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#chn-arrow)"/>
+<line x1="694" y1="120" x2="468" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#chn-arrow)"/>
+<line x1="454" y1="120" x2="340" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#chn-arrow)"/>
+<line x1="326" y1="120" x2="208" y2="120" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#chn-arrow)"/>
+<line x1="66" y1="120" x2="194" y2="120" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<rect x="741" y="132" width="78" height="14" rx="2" fill="#f5f5f5"/>
+<text x="780" y="142" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">BUFFER 28 D</text>
+<rect x="532" y="132" width="96" height="14" rx="2" fill="#f5f5f5"/>
+<text x="580" y="142" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">LEAD TIME 98 D</text>
+<rect x="360" y="132" width="72" height="14" rx="2" fill="#f5f5f5"/>
+<text x="396" y="142" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">REVIEW 5 D</text>
+<rect x="222" y="132" width="84" height="14" rx="2" fill="#f5f5f5"/>
+<text x="264" y="142" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">CREATION 5 D</text>
+<circle cx="60" cy="120" r="5" fill="#ffffff" stroke="#4f5d75" stroke-width="1.4"/>
+<text x="60" y="78" fill="#4f5d75" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Today</text>
+<text x="60" y="92" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Apr 1, 2027</text>
+<circle cx="200" cy="120" r="5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="200" y="78" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Submittal due</text>
+<text x="200" y="92" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">May 1</text>
+<circle cx="332" cy="120" r="5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="332" y="78" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Submit by</text>
+<text x="332" y="92" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">May 6</text>
+<circle cx="460" cy="120" r="5" fill="#bf4520" stroke="#bf4520" stroke-width="1.4"/>
+<text x="460" y="64" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Order by</text>
+<text x="460" y="78" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">= approve by</text>
+<text x="460" y="92" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">May 11</text>
+<circle cx="700" cy="120" r="5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="700" y="78" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Required on site</text>
+<text x="700" y="92" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Aug 17</text>
+<circle cx="860" cy="120" r="5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="860" y="78" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Install starts</text>
+<text x="860" y="92" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Sep 14 · P6</text>
+<path d="M 60,176 V 184 H 460 V 176" fill="none" stroke="#bf4520" stroke-width="1.4"/>
+<text x="260" y="204" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">SLACK: 40 DAYS TO ORDER BY</text>
+<text x="40" y="232" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Gaps are the project's settings (defaults shown) and the material's lead time. Post-approval buffer is 0, so approve by and order by fall on one day.</text>
+</svg>
+</div>
+<figcaption>The storefront's dates with Krane's default project settings and a 14-week lead time. Each arrow subtracts one gap. Order by is the date risk counts down to.<a class="cite" href="#k1">K1</a><a class="cite" href="#k2">K2</a></figcaption>
+</figure>
+
+<p>Five subtractions, each with its own source:<a class="cite" href="#k1">K1</a><a class="cite" href="#k2">K2</a><a class="cite" href="#k3">K3</a></p>
+<table>
+  <thead><tr><th>Date</th><th>Computed as</th><th>Where the gap comes from</th><th>Default</th></tr></thead>
+  <tbody>
+    <tr><td>Required on site</td><td>install start − buffer</td><td>Earliest start of the material's unfinished linked P6 activities; “Required On Site Buffer Days” in project settings</td><td>28 days</td></tr>
+    <tr><td>Order by</td><td>required on site − lead time</td><td>The material's lead time (weeks are stored as weeks × 7), else Krane's own estimate</td><td>none</td></tr>
+    <tr><td>Approve by</td><td>order by − post-approval buffer</td><td>“Post-Approval Buffer (days)”: time between approval and issuing the PO</td><td>0 days</td></tr>
+    <tr><td>Submit by</td><td>approve by − review</td><td>“Review Duration”: how long the A/E takes</td><td>5 days</td></tr>
+    <tr><td>Submittal due</td><td>submit by − creation</td><td>“Creation Duration”: how long the sub takes to put it together</td><td>5 days</td></tr>
+  </tbody>
+</table>
+<p>All gaps are <strong>calendar days</strong>, not working days, so a weekend counts.<a class="cite" href="#k2">K2</a> And notice the default review: <strong>5 days</strong>, against the spec's 15. A PE who leaves the default gets submit-by dates ten days too late. That's a setting worth asking a customer about on onboarding.</p>
+
+<h3>Your turn</h3>
+<p>Same storefront, but the PE sets Review Duration to the spec's 15 days. Everything else stays: order by May 11, buffer 0, creation 5.</p>
+
+<div class="drill" data-answer="26">
+  <p class="q">Submit by is now April __, 2027. (Type the day.)</p>
+  <p class="why"><b>April 26.</b> Approve by = May 11 − 0 = May 11. Submit by = May 11 − 15 days: 11 days back is April 30, 4 more is April 26. That's ten days earlier than with the default, and submittal due moves to April 21.</p>
+</div>
+
+<h2>Risk: how many days are left to order</h2>
+<p>Krane's risk color answers one question: <em>how many days from today until order by?</em> That number is the <strong>slack</strong>.<a class="cite" href="#k2">K2</a></p>
+<table>
+  <thead><tr><th>Shows as</th><th>When</th><th>Default</th></tr></thead>
+  <tbody>
+    <tr><td>Delivered</td><td>Delivery status is Received. Overrides everything.</td><td></td></tr>
+    <tr><td>Incomplete data</td><td>Missing an input: no linked activity, no linked submittal, no lead time, no assigned contractor, or an activity with no start date</td><td></td></tr>
+    <tr><td>Critical</td><td>slack ≤ the critical threshold</td><td>0 days</td></tr>
+    <tr><td>At risk</td><td>slack ≤ the at-risk threshold</td><td>14 days</td></tr>
+    <tr><td>On track</td><td>anything more</td><td></td></tr>
+  </tbody>
+</table>
+<p>Both thresholds are project settings (“Critical threshold (days of slack)”, “At-risk threshold (days of slack)”).<a class="cite" href="#k3">K3</a></p>
+
+<div class="drill" data-answer="11">
+  <p class="q">Order by is May 11, 2027. Today is April 30. How many days of slack?</p>
+  <p class="why"><b>11 days.</b> May 11 − April 30. That's at or under 14 and above 0, so the storefront shows <b>At risk</b>.</p>
+</div>
+
+<div class="quiz inline" data-answer="3">
+  <p class="q">Today is May 12, 2027. Order by was May 11. What does Krane show?</p>
+  <ol><li>On track</li><li>At risk</li><li>Critical</li><li>Delivered</li></ol>
+  <p class="why"><b>Critical.</b> Slack is −1, at or below the critical threshold of 0.</p>
+</div>
+
+<div class="box accent">
+  <h3>What risk doesn't look at</h3>
+  <p>Read <code>RiskBucket</code> and you'll see its inputs: links, lead time, contractor, activity start, thresholds, delivery status. <strong>Not the ordered date, and not any forecast.</strong><a class="cite" href="#k2">K2</a> So a storefront ordered on time, on May 3, still turns Critical on May 12 and stays that way until it's received. And a material that hasn't been ordered at all but still has 20 days of slack looks the same as one ordered weeks ago: On track.</p>
+  <p>That matches lesson 1: each milestone has room for four dates (required, committed, forecast, actual), but today Krane fills only <em>required</em> and <em>actual</em>. Nothing writes committed or forecast yet.<a class="cite" href="#k4">K4</a> Risk built on forecasts (“the supplier now says Aug 25, which is after Aug 17”) is the design, not the product. Worth knowing before a customer asks why an ordered item is red.</p>
+</div>
+
+<h2>Check yourself</h2>
+
+<div class="quiz" data-answer="1">
+  <p class="q">The install activity moves two weeks later in P6. What happens to the storefront's submit-by date?</p>
+  <ol>
+    <li>It moves two weeks later too</li>
+    <li>It stays, because it's already set</li>
+    <li>It moves two weeks earlier instead</li>
+    <li>It moves only after a re-approval</li>
+  </ol>
+  <p class="why"><b>Two weeks later.</b> Every date hangs off the activity start, so the whole chain slides. (A required date a person typed in by hand is the exception: derivation never overwrites it.)<a class="cite" href="#k1">K1</a></p>
+</div>
+
+<div class="quiz" data-answer="4">
+  <p class="q">A material shows Incomplete data. Which of these would cause it?</p>
+  <ol>
+    <li>Its submittal came back revise and resubmit</li>
+    <li>Its order-by date has already gone past</li>
+    <li>Its supplier changed the forecast ship date</li>
+    <li>It isn't linked to any schedule activity</li>
+  </ol>
+  <p class="why"><b>No linked activity.</b> Without one there's no required-on-site date, so there's nothing to count back from.</p>
+</div>
+
+<div class="quiz" data-answer="2">
+  <p class="q">A customer says “your submit-by dates are always too late.” What's the first setting you check?</p>
+  <ol>
+    <li>Critical threshold</li>
+    <li>Review Duration</li>
+    <li>At-risk threshold</li>
+    <li>Delivery status</li>
+  </ol>
+  <p class="why"><b>Review Duration.</b> The default is 5 days; specs often ask for 15 or more. The buffer and post-approval buffer are the next suspects.</p>
+</div>
+
+<div class="drill" data-answer="412">
+  <p class="q">Switchgear: install starts Oct 1. Buffer 28 days, lead time 52 weeks, post-approval 0, review 15, creation 5. How many days before install is the submittal due? (Add the gaps.)</p>
+  <p class="why">28 + 364 + 0 + 15 + 5 = <b>412 days</b>, well over a year. The lead time is almost all of it, which is why the owner buys switchgear before the electrical sub is even hired.</p>
+</div>
+
+<p class="score" data-score></p>
+
+<hr>
+
+<div class="box accent">
+  <h3>Read this next</h3>
+  <p>Part 1.4 “Submittal Schedule” and 1.5 “Processing Time” of <a href="https://www.northwestern.edu/facilities/docs/construction/design_guidelines/01_general_requirements/NU_01%203300%20-%20SUBMITTAL%20PROCEDURES.pdf">Northwestern's 01 33 00 Submittal Procedures</a>. One page. Compare its review times with Krane's defaults, and notice who carries the risk of a late submittal.</p>
+</div>
+
+<div class="box">
+  <h3>Ask me</h3>
+  <p>Want to see the chain run on a real project's material, or why the code counts calendar days? Ask me in the thread.</p>
+</div>
+
+<p>Quick reference: <a href="../reference/date-chain.html">the date chain cheat sheet</a>.</p>
+
+<h3 id="sources">Sources</h3>
+<ol style="font-family:var(--sans);font-size:0.82rem;line-height:1.5;color:var(--muted)">
+  <li id="s1"><a href="https://www.northwestern.edu/facilities/docs/construction/design_guidelines/01_general_requirements/NU_01%203300%20-%20SUBMITTAL%20PROCEDURES.pdf">Northwestern University, Section 01 33 00 Submittal Procedures (PDF)</a>: submittal schedule from the construction schedule; 15-day reviews; no time extension for late submittals.</li>
+  <li id="s2"><a href="https://www.procore.com/library/construction-procurement-log-template">Procore, Construction procurement log template</a>: date required on site, lead time, required order date.</li>
+</ol>
+<p style="font-family:var(--sans);font-size:0.82rem;color:var(--muted);margin-bottom:0">Our customer calls (Wispr Flow “customer calls” folder)</p>
+<ol style="font-family:var(--sans);font-size:0.82rem;line-height:1.5;color:var(--muted);list-style:none;padding-left:0">
+  <li id="c1">C1 · Hospital job onboarding, Dec 15: the submit-by chain in the customer's words.</li>
+</ol>
+<p style="font-family:var(--sans);font-size:0.82rem;color:var(--muted);margin-bottom:0">Krane's own code and docs</p>
+<ol style="font-family:var(--sans);font-size:0.82rem;line-height:1.5;color:var(--muted);list-style:none;padding-left:0">
+  <li id="k1"><a href="file:///home/inam/work/krane/core-api/internal/modules/inventory/services/materialcache/derive.go">K1 · core-api, inventory/services/materialcache/derive.go</a>: order by, approve by, submit by; manual required dates win.</li>
+  <li id="k2"><a href="file:///home/inam/work/krane/core-api/internal/modules/inventory/services/inventorydates/dates.go">K2 · core-api, inventory/services/inventorydates/dates.go</a>: required on site, calendar days, slack, risk buckets, incomplete reasons.</li>
+  <li id="k3"><a href="file:///home/inam/work/krane/platform/packages/db/constants/appConstants.ts">K3 · platform, db/constants/appConstants.ts</a> and core's <code>lang/en/project.ts</code>: defaults (28, 5, 5, 0) and setting names; thresholds 0 and 14 from migration 20260327120000.</li>
+  <li id="k4"><a href="file:///home/inam/work/krane/core-api/internal/core/models/lifecycle.go">K4 · core-api, core/models/lifecycle.go</a>: committed and forecast columns exist; no code writes them.</li>
+</ol>
+
+</main>
+</body>
+</html>

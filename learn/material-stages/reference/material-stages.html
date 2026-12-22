@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheat sheet · The six stages of a material</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <style>
+    main { max-width: 56rem; }
+    h2 { margin-top: 2.25rem; }
+    td:first-child { white-space: nowrap; font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+<nav class="crumbs">Material stages · <a href="../lessons/0001-the-six-stages.html">Lesson 1</a> · <a href="../../../GLOSSARY.md">Glossary</a></nav>
+
+<p class="eyebrow">Cheat sheet</p>
+<h1>The six stages of a material</h1>
+<p class="lede">Krane's stages, what ends each, who skips it, what it sounds like on a call, and what Krane computes today.</p>
+
+<h2>The stages</h2>
+<table>
+  <thead><tr><th>Stage</th><th>Ends when</th><th>Krane milestones</th><th>Skipped by</th><th>Call-speak</th><th>Krane today</th></tr></thead>
+  <tbody>
+    <tr><td>1 Sourcing</td><td>Awarded or ordered</td><td>awarded, po_issued</td><td>Sub-bought items, by design (not skipped in code yet)</td><td>buyout, bids due, award</td><td>Computed: award from Procurement, or an ordered date</td></tr>
+    <tr><td>2 Submittals</td><td>A/E approves</td><td>submitted, approved</td><td>Nobody with an action submittal</td><td>approved as noted, R&amp;R</td><td>Computed</td></tr>
+    <tr><td>3 Fabrication</td><td>Shipped</td><td>started, tests complete, released for shipment, shipped</td><td>Stock items, by design</td><td>in production, FAT, released</td><td>No inputs yet</td></tr>
+    <tr><td>4 Delivery</td><td>On site</td><td>one date</td><td>—</td><td>landed, delivered short, refused</td><td>Computed</td></tr>
+    <tr><td>5 Installation</td><td>Installed</td><td>one date</td><td>—</td><td>setting, in place</td><td>No inputs yet</td></tr>
+    <tr><td>6 Closeout</td><td>Handed over</td><td>one date</td><td>—</td><td>O&amp;M, as-builts, attic stock, punch</td><td>No inputs yet</td></tr>
+  </tbody>
+</table>
+<p><strong>The one hard gate:</strong> nothing is released to fabricate before the submittal is approved.</p>
+
+<h2>Real world vs Krane</h2>
+<ul>
+  <li><strong>No standard stage list.</strong> The contract and Division 01 fix events: submittal approval, substantial completion, final completion. The GC's procurement log tracks the dates in between. Stage names are each tool's grouping.</li>
+  <li><strong>PO vs release.</strong> A subcontract or PO can be signed before submittals. The order the factory acts on comes after approval. Krane's stage order shows the first; its date chain (“PO issue by” after “approve by”) means the second. Ask which one.</li>
+  <li><strong>Sub-bought items sit “in Sourcing”</strong> until someone enters an ordered date, often after approval: they never get an award.</li>
+  <li><strong>Old docs list nine phases.</strong> <code>15-lifecycle.md</code> is stale; the code has six.</li>
+</ul>
+
+<h2>Four dates per milestone</h2>
+<table>
+  <tbody>
+    <tr><td>Required</td><td>When it must happen. Worked back from the linked P6 activity, or typed in.</td></tr>
+    <tr><td>Committed</td><td>What was promised: PO line or stated lead time.</td></tr>
+    <tr><td>Forecast</td><td>Best guess right now.</td></tr>
+    <tr><td>Actual</td><td>When it happened.</td></tr>
+  </tbody>
+</table>
+<p><strong>Stage</strong> = earliest milestone with no actual date. Computed, never set by hand. Risk compares the dates against required.</p>
+
+<h2>Closeout, unpacked</h2>
+<table>
+  <tbody>
+    <tr><td>Substantial completion</td><td>Usable; only punch-list items left. Closeout runs from here.</td></tr>
+    <tr><td>Punch list</td><td>Items to fix before handover.</td></tr>
+    <tr><td>O&amp;M manual</td><td>How to operate and maintain it. Given to the owner at turnover.</td></tr>
+    <tr><td>Record drawings</td><td>“As-builts”: what was actually built.</td></tr>
+    <tr><td>Attic stock</td><td>Spare parts and extra material left for the owner.</td></tr>
+    <tr><td>Final completion</td><td>Punch list closed, paperwork in.</td></tr>
+  </tbody>
+</table>
+
+</main>
+</body>
+</html>

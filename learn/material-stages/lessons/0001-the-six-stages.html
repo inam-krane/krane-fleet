@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The six stages of a material</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <script src="../assets/quiz.js" defer></script>
+</head>
+<body>
+<main>
+
+<nav class="crumbs">Material stages · <a href="../reference/material-stages.html">Cheat sheet</a> · <a href="../../../GLOSSARY.md">Glossary</a></nav>
+
+<p class="eyebrow">Lesson 1 · about 15 minutes</p>
+<h1>The six stages of a material</h1>
+<p class="lede">Sourcing, submittals, fabrication, delivery, installation, closeout. Where the list comes from, which parts the real world fixes and which are bookkeeping, and how much of it Krane computes today.</p>
+
+<div class="goal"><b>By the end you can</b>Name the six stages in order, say what ends each one and which ones a material can skip, and answer a customer who asks “is that how you guys define the stages?”</div>
+
+<h2>Who's who, in 60 seconds</h2>
+<p>A <strong>material</strong> is anything the project buys and builds in: concrete, a door, a light fixture, a 3-ton chiller. Five parties touch it:</p>
+<table>
+  <thead><tr><th>Who</th><th>Says on calls</th><th>Their part</th></tr></thead>
+  <tbody>
+    <tr><td>Owner</td><td>“the owner”, “the client”</td><td>Pays for the building.</td></tr>
+    <tr><td>Architect / engineer</td><td>“A/E”, “the design team”</td><td>Designs it: the <strong>drawings</strong> (pictures) and the <strong>spec</strong> (words: which products, what quality). Approves what gets made.</td></tr>
+    <tr><td>General contractor</td><td>“GC”</td><td>Builds it, mostly by hiring others. Its project engineer (PE) runs the paperwork and is Krane's main user.</td></tr>
+    <tr><td>Subcontractor</td><td>“sub”, “the trade”, “the glazier”</td><td>Does one trade. Sends the paperwork for approval, then installs.</td></tr>
+    <tr><td>Supplier / manufacturer</td><td>“the vendor”, a brand like “Kawneer”</td><td>Makes or sells it.</td></tr>
+  </tbody>
+</table>
+<p>One more word you need: a <strong>submittal</strong> is the paperwork the sub sends to prove what it will install matches the spec: its own detailed <em>shop drawings</em>, the maker's <em>product data</em> sheets, and <em>samples</em>. The A/E stamps it approved, approved as noted (go ahead, follow the markups) or revise and resubmit (fix it, send it again).<a class="cite" href="#s1">1</a></p>
+<p>And <strong>lead time</strong>: the time from placing an order to its delivery on site. Custom glass walls, switchgear and chillers can take months.</p>
+<p>Two materials follow us through the lesson: an <strong>aluminum storefront</strong> (the glass-and-metal front wall and doors of a building) and a <strong>switchgear lineup</strong> (the big electrical cabinets that feed a building's power).</p>
+
+<h2>The short answer: nobody publishes this list</h2>
+
+<p>There is no industry standard called “the six stages of a material.” What the real world does fix is a handful of <em>events</em>, written into the contract and Division 01 of the spec:</p>
+<ul>
+  <li><strong>Submittal approval.</strong> The A/E's stamp. Nothing is made before it.<a class="cite" href="#s1">1</a></li>
+  <li><strong>Substantial completion</strong>: the building is done enough to use, with only punch-list items left.<a class="cite" href="#s2">2</a> Section 01 77 00 runs the end of the job from it: punch list, warranties, maintenance materials, training the owner's staff.<a class="cite" href="#s3">3</a></li>
+  <li><strong>Final completion</strong>: the punch list is closed and the paperwork is in.<a class="cite" href="#s3">3</a></li>
+</ul>
+<p>Everything between those events, the GC tracks in a <strong>procurement log</strong>: a spreadsheet of <em>dates</em>, one row per material. A typical one has columns for the date required on site, lead time, required order date, actual order date, expected delivery and actual delivery.<a class="cite" href="#s4">4</a> Fieldwire puts it plainly: it tracks when submittals must be approved “so that they can be ordered for fabrication and delivery.”<a class="cite" href="#s2">2</a></p>
+<p>So the stages are a <strong>grouping of those date columns</strong>. Every tool draws the lines a little differently, and every GC uses its own words. Krane's six are a sensible cut. Think of a CI pipeline: “build, test, deploy” are names you chose; “no merge without an approval” is the rule. In construction, the approval rule is the part that's real.</p>
+
+<p class="aside">The customer's words beat ours. If a PE says “procurement” for what we call sourcing, or “in production” for fabrication, map it; don't correct it.</p>
+
+<h2>The six stages</h2>
+
+<figure class="wide" style="max-width:60rem">
+<div class="diagram-container">
+<svg style="min-width:920px" viewBox="0 0 920 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="stages-title stages-desc">
+<title id="stages-title">A material's six stages in Krane</title>
+<desc id="stages-desc">Sourcing, submittals, fabrication, delivery, installation and closeout in order, with the milestones inside each, submittal approval as the gate before release, sourcing and fabrication skipped for some materials, and only sourcing, submittals and delivery computed in Krane today.</desc>
+<defs><marker id="stg-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="stg-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="12" y="24" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">STAGES, IN ORDER · MILESTONES INSIDE</text>
+<line x1="136" y1="88" x2="156" y2="88" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#stg-arrow)"/>
+<line x1="280" y1="88" x2="352" y2="88" stroke="#bf4520" stroke-width="1.4" marker-end="url(#stg-arrow-accent)"/>
+<line x1="476" y1="88" x2="496" y2="88" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#stg-arrow)"/>
+<line x1="620" y1="88" x2="640" y2="88" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#stg-arrow)"/>
+<line x1="764" y1="88" x2="784" y2="88" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#stg-arrow)"/>
+<rect x="288" y="66" width="56" height="12" rx="2" fill="#f5f5f5"/>
+<text x="316" y="76" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">RELEASE</text>
+<rect x="12" y="56" width="124" height="128" rx="6" fill="#f5f5f5"/>
+<rect x="12" y="56" width="124" height="128" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="74" y="78" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Sourcing</text>
+<text x="74" y="92" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">optional by design</text>
+<line x1="24" y1="102" x2="124" y2="102" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="26" y="120" fill="#2d3142" font-size="8.5" font-family="'Geist Mono', monospace">· awarded</text>
+<text x="26" y="136" fill="#2d3142" font-size="8.5" font-family="'Geist Mono', monospace">· PO issued</text>
+<rect x="156" y="56" width="124" height="128" rx="6" fill="#f5f5f5"/>
+<rect x="156" y="56" width="124" height="128" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="218" y="78" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Submittals</text>
+<text x="218" y="92" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">every material</text>
+<line x1="168" y1="102" x2="268" y2="102" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="170" y="120" fill="#2d3142" font-size="8.5" font-family="'Geist Mono', monospace">· submitted</text>
+<text x="170" y="136" fill="#2d3142" font-size="8.5" font-family="'Geist Mono', monospace">· approved</text>
+<rect x="352" y="56" width="124" height="128" rx="6" fill="#f5f5f5"/>
+<rect x="352" y="56" width="124" height="128" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="414" y="78" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Fabrication</text>
+<text x="414" y="92" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">made to order only</text>
+<line x1="364" y1="102" x2="464" y2="102" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="366" y="120" fill="#2d3142" font-size="8.5" font-family="'Geist Mono', monospace">· started</text>
+<text x="366" y="136" fill="#2d3142" font-size="8.5" font-family="'Geist Mono', monospace">· tests complete</text>
+<text x="366" y="152" fill="#2d3142" font-size="8.5" font-family="'Geist Mono', monospace">· released to ship</text>
+<text x="366" y="168" fill="#2d3142" font-size="8.5" font-family="'Geist Mono', monospace">· shipped</text>
+<rect x="496" y="56" width="124" height="128" rx="6" fill="#f5f5f5"/>
+<rect x="496" y="56" width="124" height="128" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="558" y="78" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Delivery</text>
+<text x="558" y="92" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">every material</text>
+<line x1="508" y1="102" x2="608" y2="102" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="510" y="120" fill="#2d3142" font-size="8.5" font-family="'Geist Mono', monospace">· one date: on site</text>
+<rect x="640" y="56" width="124" height="128" rx="6" fill="#f5f5f5"/>
+<rect x="640" y="56" width="124" height="128" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="702" y="78" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Installation</text>
+<text x="702" y="92" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">every material</text>
+<line x1="652" y1="102" x2="752" y2="102" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="654" y="120" fill="#2d3142" font-size="8.5" font-family="'Geist Mono', monospace">· one date</text>
+<rect x="784" y="56" width="124" height="128" rx="6" fill="#f5f5f5"/>
+<rect x="784" y="56" width="124" height="128" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="846" y="78" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Closeout</text>
+<text x="846" y="92" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle">end of the job</text>
+<line x1="796" y1="102" x2="896" y2="102" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+<text x="798" y="120" fill="#2d3142" font-size="8.5" font-family="'Geist Mono', monospace">· one date</text>
+<rect x="12" y="200" width="268" height="24" rx="4" fill="rgba(45,49,66,0.08)" stroke="#2d3142" stroke-width="1"/>
+<text x="146" y="215" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">COMPUTED IN KRANE TODAY</text>
+<rect x="352" y="200" width="124" height="24" rx="4" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="414" y="215" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NO INPUTS YET</text>
+<rect x="496" y="200" width="124" height="24" rx="4" fill="rgba(45,49,66,0.08)" stroke="#2d3142" stroke-width="1"/>
+<text x="558" y="215" fill="#2d3142" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">COMPUTED TODAY</text>
+<rect x="640" y="200" width="268" height="24" rx="4" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="774" y="215" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NO INPUTS YET</text>
+<line x1="12" y1="252" x2="908" y2="252" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="12" y="268" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="12" y="284" width="14" height="10" rx="2" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="32" y="292" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">The gate: nothing is released before approval</text>
+<rect x="252" y="284" width="14" height="10" rx="2" fill="#ffffff" stroke="#4f5d75" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="272" y="292" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Optional by design, not skipped yet</text>
+<rect x="472" y="284" width="14" height="10" rx="2" fill="rgba(45,49,66,0.08)" stroke="#2d3142" stroke-width="1"/>
+<text x="492" y="292" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Krane computes its dates today</text>
+<rect x="692" y="284" width="14" height="10" rx="2" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" stroke-dasharray="3,2"/>
+<text x="712" y="292" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Stage exists, no data yet</text>
+</svg>
+</div>
+<figcaption>A material's six stages as Krane stores them. Each box holds that stage's milestones. Approval in Submittals is the one hard gate: the maker is released only after it. The dashed stages are optional by design, though today's code doesn't skip them, and the bands show which stages Krane fills with dates today.<a class="cite" href="#k1">K1</a><a class="cite" href="#k2">K2</a></figcaption>
+</figure>
+
+<p>Walk the storefront through it, and the switchgear where the storefront has nothing to say.</p>
+
+<h3>1 · Sourcing: who will supply it?</h3>
+<p>Someone gets prices, picks a supplier and commits with a purchase order (PO). Who that someone is depends on how the material is bought, and there are two ways:</p>
+<table>
+  <thead><tr><th>How it's bought</th><th>The chain</th><th>Is there a sourcing step for this material?</th></tr></thead>
+  <tbody>
+    <tr><td>Through a sub (most materials)</td><td><code>Owner → GC → glazing sub → Kawneer</code></td><td><strong>No.</strong> The GC hires the glazing sub on one contract, “furnish and install the storefront.” The sub picks Kawneer and orders it. The GC's only supplier decision was hiring the sub, once per trade, early in the job. That's called <strong>buyout</strong>.</td></tr>
+    <tr><td>Directly (big, long-lead items)</td><td><code>Owner → quotes from Siemens, Eaton, ABB → award → PO</code></td><td><strong>Yes.</strong> Switchgear can take a year to make, so the owner buys it before an electrical sub is even hired: quotes, comparison, award, PO. The electrical sub only installs it later. In Krane this happens in Procurement (Solicitation is the request for quotes, Quotes are the answers).</td></tr>
+  </tbody>
+</table>
+<p>Krane's milestones: <code>awarded</code> and <code>po_issued</code>.<a class="cite" href="#k2">K2</a></p>
+
+<div class="box">
+  <h3>How Krane ends Sourcing today</h3>
+  <p>Sourcing is done once the material has either date:<a class="cite" href="#k2">K2</a></p>
+  <ul>
+    <li><strong>Awarded</strong> comes only from Procurement: the earliest award covering the material (or a parent it sits under), counted from the award's approval if it has a recommendation step, otherwise from its creation. A PO issued without an award counts too.</li>
+    <li><strong>Ordered</strong> (“Ordered Date” beside the PO status) is set by a PE editing the material, by a spreadsheet import, or by a PO issued in Procurement.</li>
+  </ul>
+  <p>Nothing ties either date to submittal approval. So the switchgear behaves as in real life: the award ends Sourcing and it moves on to Submittals. The sub-bought storefront never gets an award. It stays “in Sourcing” until someone enters an ordered date, which on a real job comes after approval, so it sits in Sourcing while its submittals move. The design says Sourcing should be skipped for materials like this; the code doesn't do that yet.<a class="cite" href="#k1">K1</a></p>
+</div>
+<p>Call-speak: “we haven't awarded the glazing package,” “bids are due Friday,” “buyout.”</p>
+
+<h3>2 · Submittals: prove it meets the spec</h3>
+<p>The sub sends shop drawings, product data and samples. The GC checks, the A/E stamps. Ends at <code>approved</code> (or approved as noted). Every material that needs an action submittal goes through it.<a class="cite" href="#k2">K2</a></p>
+<p>This is the gate. A switchgear spec puts it bluntly: “Prior to fabrication of switchgear, submit the following data for approval.”<a class="cite" href="#s5">5</a></p>
+
+<h3>3 · Fabrication: the maker builds it</h3>
+<p>Release tells the maker to start. Krane's milestones: <code>fabrication_started</code>, <code>tests_complete</code>, <code>released_for_shipment</code>, <code>shipped</code>.<a class="cite" href="#k1">K1</a></p>
+<p><strong>Skipped</strong> for stock items. Bricks, paint and standard fittings ship from a warehouse; there is nothing to make. Storefront frames are cut to the shop drawings, so they go through it.</p>
+<p><strong>Tests complete</strong> means factory tests, often called a FAT (factory acceptance test). Big electrical gear gets tested at the factory before it ships: the VA's switchgear spec demands “certified” factory tests and that the test reports are submitted.<a class="cite" href="#s5">5</a> A failed FAT means a retest and a later ship date. That's why it's a milestone of its own.</p>
+<p>Call-speak: “it's in production,” “the FAT is on the 9th,” “released for shipment.”</p>
+
+<h3>4 · Delivery: it arrives on site</h3>
+<p>A truck on a booked date. The GC receives it, counts it, checks for damage, and may refuse it. Ends when it's on site. One date, no milestones.<a class="cite" href="#k1">K1</a></p>
+<p>Call-speak: “it landed,” “delivered short,” “we refused two units.”</p>
+
+<h3>5 · Installation: built into the job</h3>
+<p>The sub sets it in place. The date it's needed comes from the P6 activity the material is linked to. One date.</p>
+
+<h3>6 · Closeout: the paperwork that outlives the job</h3>
+<p>Around substantial completion, the sub hands over what the owner needs to run the building for decades: warranties, operation and maintenance (O&amp;M) manuals, record drawings (the “as-builts”), and maintenance materials like spare parts and extra tiles, called <strong>attic stock</strong>.<a class="cite" href="#s2">2</a><a class="cite" href="#s3">3</a> The spec lists them as <em>closeout submittals</em>. No order waits on them, since they come after the material is in. One date in Krane.</p>
+
+<div class="box accent">
+  <h3>One word to listen for: PO versus release</h3>
+  <p><strong>Release</strong> is telling the maker to start making an approved item. A purchase order can exist well before it. Krane's model carries both readings. Its stage order puts “PO issued” in Sourcing, <em>before</em> Submittals. Its date chain works back from the install date, and there “PO issue by” comes <em>after</em> “approve by”: the PO is treated as the order that starts the lead time.<a class="cite" href="#k3">K3</a> Both happen in the field: a sub's subcontract is signed long before its submittals, and the order the factory acts on comes after approval. When a customer says “PO,” ask which one they mean.</p>
+</div>
+
+<h2>A stage is computed, not chosen</h2>
+<p>Nobody drags a material from Submittals to Fabrication. Each milestone carries up to four dates:<a class="cite" href="#k3">K3</a></p>
+<table>
+  <thead><tr><th>Date</th><th>Means</th><th>Comes from</th></tr></thead>
+  <tbody>
+    <tr><td>Required</td><td>When it must happen to stay on schedule</td><td>Worked back from the linked P6 activity, or typed in</td></tr>
+    <tr><td>Committed</td><td>What was promised</td><td>The PO line or the stated lead time</td></tr>
+    <tr><td>Forecast</td><td>Best guess right now</td><td>The supplier or the PE</td></tr>
+    <tr><td>Actual</td><td>When it happened</td><td>Whoever records it</td></tr>
+  </tbody>
+</table>
+<p>Today Krane fills only <em>required</em> and <em>actual</em>; nothing writes committed or forecast yet.</p>
+<p>The material's stage is its <strong>earliest milestone without an actual date</strong>.<a class="cite" href="#k2">K2</a> The risk (on track, at risk, critical) comes from comparing dates against the required ones. A PE does this backwards math for hundreds of materials: install date minus lead time gives the order date, minus review time gives the submit date. Krane does it for every milestone.</p>
+
+<div class="quiz" data-answer="2">
+  <p class="q">The switchgear has actual dates for <code>awarded</code> and <code>submitted</code>. <code>approved</code> has only a forecast. Which stage is it in?</p>
+  <ol><li>Sourcing</li><li>Submittals</li><li>Fabrication</li><li>Delivery</li><li>Installation</li><li>Closeout</li></ol>
+  <p class="why"><b>Submittals.</b> The award already ended Sourcing, and the earliest milestone left without an actual date is <code>approved</code>.</p>
+</div>
+
+<h2>How much is real in Krane today</h2>
+<p>You guessed right that the workflows aren't fully built. As of Dec 22, 2026, on main:</p>
+<ul>
+  <li><strong>The six stages exist</strong> in the database, in a fixed order, with their milestones and four dates.<a class="cite" href="#k1">K1</a></li>
+  <li><strong>Only Sourcing, Submittals and Delivery get dates.</strong> In core-api's own words: “fabrication, installation and closeout have no inputs yet.”<a class="cite" href="#k2">K2</a></li>
+  <li><strong>Per-customer workflows are designed, not built.</strong> The design says each organization or project picks which stages apply and names its own statuses inside them. That's why the database has no rule for legal moves. The code that computes the stage uses one hard-coded order for everyone.<a class="cite" href="#k1">K1</a><a class="cite" href="#k2">K2</a></li>
+  <li><strong>Where you see the list on screen:</strong> a requirement's <em>Uses</em> field (Sourcing … Closeout) and its due date anchors (PO issued, Submittal approved, Factory test, Shipped, On site, Installation, Closeout, Substantial completion).<a class="cite" href="#k4">K4</a> The one you remembered as “closed” is <strong>Closeout</strong>.</li>
+</ul>
+<p class="aside">krane-docs' <code>15-lifecycle.md</code> still shows an older list of nine phases (project initiation, stored materials and so on). The code moved to six. Trust the code.</p>
+
+<h2>Check yourself</h2>
+
+<div class="quiz" data-answer="3">
+  <p class="q">A customer asks whether our six stages are an industry standard. What's true?</p>
+  <ol>
+    <li>Yes, CSI publishes the list</li>
+    <li>Yes, AIA contracts define them</li>
+    <li>No, tools group dates differently</li>
+    <li>No, only Krane tracks materials</li>
+  </ol>
+  <p class="why"><b>No, tools group the same dates differently.</b> The contract and Division 01 fix events like approval and substantial completion. The stage names are a choice.</p>
+</div>
+
+<div class="quiz inline" data-answer="3">
+  <p class="q">Face brick from a supplier's yard. Which stage does it skip?</p>
+  <ol><li>Submittals</li><li>Delivery</li><li>Fabrication</li><li>Closeout</li></ol>
+  <p class="why"><b>Fabrication.</b> Nothing is made to order. It still needs a submittal (samples, at least) and a delivery.</p>
+</div>
+
+<div class="quiz inline" data-answer="1">
+  <p class="q">The storefront (bought by the sub) has its shop drawings under review and no ordered date. Which stage does Krane show today?</p>
+  <ol><li>Sourcing</li><li>Submittals</li><li>Fabrication</li><li>Delivery</li></ol>
+  <p class="why"><b>Sourcing.</b> It never gets an award, so Sourcing only ends when someone enters an ordered date. In the field it's in submittals; Krane doesn't skip Sourcing for sub-bought items yet.</p>
+</div>
+
+<div class="quiz" data-answer="4">
+  <p class="q">What ends the Submittals stage?</p>
+  <ol>
+    <li>Sub sends package</li>
+    <li>GC checks it</li>
+    <li>Maker starts building</li>
+    <li>A/E approves it</li>
+  </ol>
+  <p class="why"><b>The A/E approves it.</b> Sending and checking are steps inside the stage.</p>
+</div>
+
+<div class="quiz inline" data-answer="3">
+  <p class="q">Switchgear: approved, fabrication started, the FAT failed and a retest is booked. Stage?</p>
+  <ol><li>Submittals</li><li>Sourcing</li><li>Fabrication</li><li>Delivery</li><li>Installation</li><li>Closeout</li></ol>
+  <p class="why"><b>Fabrication.</b> <code>tests_complete</code> has no actual date yet, and the ship date will slip with it.</p>
+</div>
+
+<div class="quiz inline" data-answer="4">
+  <p class="q">Which stage does Krane fill with dates today?</p>
+  <ol><li>Fabrication</li><li>Installation</li><li>Closeout</li><li>Delivery</li></ol>
+  <p class="why"><b>Delivery</b>, along with Sourcing and Submittals. The other three exist but have no inputs.</p>
+</div>
+
+<h3>Decode the call</h3>
+<p>Lines like the ones you'll hear (written for practice, not from our calls). Which stage?</p>
+
+<div class="quiz inline" data-answer="1">
+  <p class="q">“Bids for the switchgear are due Friday. We'll award next week.”</p>
+  <ol><li>Sourcing</li><li>Submittals</li><li>Fabrication</li><li>Delivery</li><li>Installation</li><li>Closeout</li></ol>
+  <p class="why"><b>Sourcing.</b> No supplier yet.</p>
+</div>
+
+<div class="quiz inline" data-answer="6">
+  <p class="q">“We're still missing the O&amp;M manuals and the attic stock for the flooring.”</p>
+  <ol><li>Sourcing</li><li>Submittals</li><li>Fabrication</li><li>Delivery</li><li>Installation</li><li>Closeout</li></ol>
+  <p class="why"><b>Closeout.</b> End-of-job handover to the owner.</p>
+</div>
+
+<div class="quiz inline" data-answer="4">
+  <p class="q">“The units landed but two were damaged, so we refused them.”</p>
+  <ol><li>Sourcing</li><li>Submittals</li><li>Fabrication</li><li>Delivery</li><li>Installation</li><li>Closeout</li></ol>
+  <p class="why"><b>Delivery.</b> Receiving includes refusing. Two units are now back in fabrication or shipping.</p>
+</div>
+
+<div class="quiz inline" data-answer="2">
+  <p class="q">“The architect sent the shop drawings back approved as noted.”</p>
+  <ol><li>Sourcing</li><li>Submittals</li><li>Fabrication</li><li>Delivery</li><li>Installation</li><li>Closeout</li></ol>
+  <p class="why"><b>Submittals</b>, and it just ended. Release can go out.</p>
+</div>
+
+<div class="quiz inline" data-answer="5">
+  <p class="q">“They're setting the storefront frames on level 2 this week.”</p>
+  <ol><li>Sourcing</li><li>Submittals</li><li>Fabrication</li><li>Delivery</li><li>Installation</li><li>Closeout</li></ol>
+  <p class="why"><b>Installation.</b> “Setting” is field-speak for putting it in place.</p>
+</div>
+
+<div class="quiz inline" data-answer="3">
+  <p class="q">“The engineer wants to witness the FAT on the 9th.”</p>
+  <ol><li>Sourcing</li><li>Submittals</li><li>Fabrication</li><li>Delivery</li><li>Installation</li><li>Closeout</li></ol>
+  <p class="why"><b>Fabrication</b>, the <code>tests_complete</code> milestone.</p>
+</div>
+
+<p class="score" data-score></p>
+
+<hr>
+
+<div class="box accent">
+  <h3>Read this next</h3>
+  <p>Procore's <a href="https://www.procore.com/library/construction-procurement-log-template">construction procurement log guide</a>. Short, and it's the spreadsheet our customers ran before Krane: every column is a date one of our stages turns into a milestone. While you read, put each column into one of the six boxes. Then skim pages 1 to 3 of <a href="https://www.northwestern.edu/facilities/docs/construction/design_guidelines/01_general_requirements/NU_01%207700%20-%20CLOSEOUT%20PROCEDURES.pdf">Northwestern's 01 77 00 Closeout Procedures</a> to see what Closeout really asks for.</p>
+</div>
+
+<div class="box">
+  <h3>Ask me</h3>
+  <p>Heard a stage word on a call you can't place, or want to know why our date chain treats the PO as the release? Ask me in the thread.</p>
+</div>
+
+<div class="box">
+  <h3>Next</h3>
+  <p><strong><a href="0002-working-dates-backwards.html">Lesson 2: Working dates backwards.</a></strong> The date chain on one material, from the P6 install date back to the day the submittal is due, and how Krane decides on track, at risk and critical.</p>
+</div>
+
+<p>Quick reference for this lesson: <a href="../reference/material-stages.html">the six stages cheat sheet</a>.</p>
+
+<h3 id="sources">Sources</h3>
+<ol style="font-family:var(--sans);font-size:0.82rem;line-height:1.5;color:var(--muted)">
+  <li id="s1"><a href="https://www.northwestern.edu/facilities/docs/construction/design_guidelines/01_general_requirements/NU_01%203300%20-%20SUBMITTAL%20PROCEDURES.pdf">Northwestern University, Section 01 33 00 Submittal Procedures (PDF)</a>: action submittals reviewed before the work proceeds.</li>
+  <li id="s2"><a href="https://www.fieldwire.com/resources/construction-glossary/">Fieldwire construction glossary</a>: closeout, punch list, substantial completion, O&amp;M manual, as-builts, procurement log.</li>
+  <li id="s3"><a href="https://www.northwestern.edu/facilities/docs/construction/design_guidelines/01_general_requirements/NU_01%207700%20-%20CLOSEOUT%20PROCEDURES.pdf">Northwestern University, Section 01 77 00 Closeout Procedures (PDF)</a>: substantial and final completion, punch list, warranties, maintenance materials, training.</li>
+  <li id="s4"><a href="https://www.procore.com/library/construction-procurement-log-template">Procore, Construction procurement log template</a>: the date columns a procurement log tracks.</li>
+  <li id="s5"><a href="https://www.wbdg.org/FFC/VA/VAASC/VA%2026%2013%2013.pdf">VA Section 26 13 13, Medium-Voltage Circuit Breaker Switchgear (PDF, WBDG)</a>: data for approval before fabrication, certified factory tests, test reports.</li>
+</ol>
+<p style="font-family:var(--sans);font-size:0.82rem;color:var(--muted);margin-bottom:0">Krane's own code and docs</p>
+<ol style="font-family:var(--sans);font-size:0.82rem;line-height:1.5;color:var(--muted);list-style:none;padding-left:0">
+  <li id="k1"><a href="file:///home/inam/work/krane/platform/packages/db/migrations/20261117120200_add_material_lifecycle_tables.ts">K1 · platform, migration add_material_lifecycle_tables (Nov 17, 2026)</a>: the six stages, fabrication's milestones, four dates, workflow-driven moves.</li>
+  <li id="k2"><a href="file:///home/inam/work/krane/core-api/internal/modules/inventory/services/materialcache/derive.go">K2 · core-api, inventory/services/materialcache/derive.go</a>: stage order, milestones, “earliest unfinished”, which stages are derived.</li>
+  <li id="k3">K3 · krane-docs on origin/main, <code>erd/core/17-material-model.md</code>: the four dates and the date chain.</li>
+  <li id="k4"><a href="file:///home/inam/work/krane/apps/packages/web/src/features/sourcing/requirements/requirement-terms.ts">K4 · apps, web sourcing/requirements/requirement-terms.ts</a>: Uses and due anchor labels.</li>
+</ol>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheat sheet · The date chain</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <style>
+    main { max-width: 56rem; }
+    h2 { margin-top: 2.25rem; }
+    td:first-child { white-space: nowrap; font-weight: 600; }
+  </style>
+</head>
+<body>
+<main>
+<nav class="crumbs">Material stages · <a href="../lessons/0002-working-dates-backwards.html">Lesson 2</a> · <a href="material-stages.html">Stages cheat sheet</a> · <a href="../../../GLOSSARY.md">Glossary</a></nav>
+
+<p class="eyebrow">Cheat sheet</p>
+<h1>The date chain</h1>
+<p class="lede">Every material date in Krane, worked back from the schedule. Calendar days throughout.</p>
+
+<h2>The chain</h2>
+<table>
+  <thead><tr><th>Date</th><th>Computed as</th><th>Setting</th><th>Default</th></tr></thead>
+  <tbody>
+    <tr><td>Required on site</td><td>earliest unfinished linked activity start − buffer</td><td>Required On Site Buffer Days</td><td>28</td></tr>
+    <tr><td>Order by</td><td>required on site − lead time</td><td>material's lead time (weeks × 7), else Krane's estimate</td><td>—</td></tr>
+    <tr><td>Approve by</td><td>order by − post-approval buffer</td><td>Post-Approval Buffer (days)</td><td>0</td></tr>
+    <tr><td>Submit by</td><td>approve by − review</td><td>Review Duration</td><td>5</td></tr>
+    <tr><td>Submittal due</td><td>submit by − creation</td><td>Creation Duration</td><td>5</td></tr>
+  </tbody>
+</table>
+<p>Example: install Sep 14, 2027, lead 14 weeks → required on site Aug 17 → order by May 11 → approve by May 11 → submit by May 6 → submittal due May 1.</p>
+<p>A required date typed in by hand is never overwritten. Specs often ask for 15-day reviews; Krane's default is 5.</p>
+
+<h2>Risk</h2>
+<p><strong>Slack</strong> = days from today to order by.</p>
+<table>
+  <tbody>
+    <tr><td>Delivered</td><td>Delivery status Received. Overrides all.</td></tr>
+    <tr><td>Incomplete data</td><td>No linked activity, no linked submittal, no lead time, no contractor, or an activity with no start.</td></tr>
+    <tr><td>Critical</td><td>slack ≤ critical threshold (default 0)</td></tr>
+    <tr><td>At risk</td><td>slack ≤ at-risk threshold (default 14)</td></tr>
+    <tr><td>On track</td><td>more than that</td></tr>
+  </tbody>
+</table>
+<p><strong>Blind spots today:</strong> risk ignores the ordered date and forecasts. An item ordered on time still turns Critical after order by, until received. Only required and actual dates are filled; committed and forecast aren't written yet.</p>
+
+</main>
+</body>
+</html>
