@@ -49,7 +49,7 @@ files this PR touches:
 gh api "repos/<owner>/<repo>/commits?path=<file>&per_page=10" --jq '.[].author.login'
 ```
 
-Skip the PR's author and bots. Never request `benyn`. Pass them with `--reviewer` on
+Skip the PR's author and bots. Pass them with `--reviewer` on
 `gh pr create`, or `gh pr edit --add-reviewer` on a PR that's already open.
 
 ## Stacked PRs
