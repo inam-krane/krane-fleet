@@ -1,0 +1,62 @@
+# Material stages: open questions
+
+Grilled with Inam on Dec 22; every question answered. Decision record:
+`docs/adr/0003-material-stage-is-derived-never-set.md`.
+
+Nothing open. The spec comes next.
+
+## Answered
+
+- **Q1: Is the stage always derived, never set by hand?** Answered: yes. People edit the facts,
+  never the stage. ADR 0003.
+- **Q2: Do linked submittals fill the material's submitted and approved dates?** Answered: yes. A
+  typed date overrides.
+- **Q3: What stage does a new material start in?** Answered: computed on creation (AutoLog, import,
+  by hand), no hardcoded default.
+- **Q4: How does Krane know a material skips Sourcing?** Answered: Sourcing applies only to
+  materials in a procurement package. ADR 0003.
+- **Q5 (Product): Which stages does the MVP show?** Answered: only what Krane can fill: Sourcing,
+  Submittals, Delivery, then On site. The rest come as they get inputs.
+- **Q6 (Product): Where does stage show?** Answered: web only. Material log column and filter,
+  chip on quick view and record. No new permission.
+- **Q7: Does the MVP leave risk as it is?** Answered: no. Once ordered, risk stops counting to
+  order-by.
+- **Q8: Where does the AI come in?** Answered: MVP none. V1: outreach and document evidence
+  propose milestone dates through the harness, a person confirms. V2: watch for slips.
+- **Q9 (Product): Stage or next milestone first?** Answered: the column leads with the next
+  milestone and its due date; stage groups and filters.
+- **Q10: A material with no linked submittal?** Answered: stays in Submittals with next milestone
+  "Link a submittal"; a PE can mark it No submittal needed, which moves it past Submittals.
+- **Q11: When do linked submittals count?** Answered: all linked, voids ignored. Submitted when
+  every one reached In review (date of the last). Approved when every one closed as Approved,
+  Approved as noted or For record only (date of the last). Revise and resubmit or Rejected clears
+  Approved. The spec picks the date columns.
+- **Q12: Typed vs derived dates?** Answered: every milestone date shows its source; a typed date
+  wins; "Use linked records" goes back. Same for ordered and delivered dates.
+- **Q13 (Product): "Order by" for a sub-bought material?** Answered: after approval it goes to
+  Delivery; next milestone "Order by …" until ordered, then "Needed on site …". Fabrication in V1.
+- **Q14: Risk once ordered?** Answered: required on site − expected on site when expected exists,
+  else required on site − today. Same thresholds; Received overrides.
+- **Q15: Who edits the inputs?** Answered: the existing material date-edit permission; hidden for
+  roles without it.
+- **Q16: Core changes?** Answered: none. Core's heatmap may disagree until it moves to web.
+- **Q17: Stage history in the MVP?** Answered: no. V1 adds stage moves to the material's activity.
+- **Q24–Q27: Tests, inspections and "integration".** Answered: out of scope. Nothing about them is
+  final (demo-only page on `matt/unified-prototype`, draft PRD, no backend). Fabrication's test
+  milestones, any commissioning stage and the prototype's estimated lead-time split wait until
+  that work lands; the stage model takes them then.
+- **Q18: V1's agent.** Answered: reads outreach answers (adding "shipped?" and "production
+  started?") and router-filed documents; proposes actual dates for ordered, fabrication started,
+  shipped, on site, and expected on-site dates, each with its evidence; a person confirms. A
+  supplier's outreach answer applies directly as a forecast. Proposals show on the material record
+  with a count in the log. Fabrication shows in V1 with started and shipped only.
+- **Q19: Installation and Closeout inputs.** Answered: V2 Installation from the linked P6
+  activity's actual start and finish. V3 Closeout from linked closeout submittals closing; they
+  never count toward the submittal gate.
+- **Q20: Feature flag?** Answered: one PostHog flag for the whole MVP (stage, derived dates, risk
+  change), per organization.
+- **Q21 (Product): Tell customers first?** Answered: yes, Customer Success tells each
+  organization before its flag turns on.
+- **Q22 (Product): Success signals.** Answered: share of materials with derived submittal dates;
+  stage filter and next-milestone sort use; override rate on derived dates.
+- **Q23: Sync out to Procore or ACC?** Answered: no. Stages stay in Krane.
