@@ -1,9 +1,15 @@
 # Material stages: open questions
 
-Grilled with Inam on Dec 22; every question answered. Decision record:
+Grilled with Inam on Dec 22. One implementation question left. Decision record:
 `docs/adr/0003-material-stage-is-derived-never-set.md`.
 
-Nothing open. The spec comes next.
+## Inam
+
+- **Q28: Which submittal dates mark "submitted" and "approved"?** The rule is settled (Q11); the
+  columns are not. Candidates are the date a submittal went to review and the date its outcome
+  came back, as synced from Procore or ACC or recorded in Krane. Blocks: the derivation, not the
+  design.
+
 
 ## Answered
 
@@ -39,7 +45,9 @@ Nothing open. The spec comes next.
   else required on site − today. Same thresholds; Received overrides.
 - **Q15: Who edits the inputs?** Answered: the existing material date-edit permission; hidden for
   roles without it.
-- **Q16: Core changes?** Answered: none. Core's heatmap may disagree until it moves to web.
+- **Q16: Core changes?** Answered (revised during the spec): no core code changes, but core-api
+  changes the meaning of fields core already shows (risk, submitted and approved dates), so both
+  apps get the fixes. Everything new is web-only. ADR 0004.
 - **Q17: Stage history in the MVP?** Answered: no. V1 adds stage moves to the material's activity.
 - **Q24–Q27: Tests, inspections and "integration".** Answered: out of scope. Nothing about them is
   final (demo-only page on `matt/unified-prototype`, draft PRD, no backend). Fabrication's test
