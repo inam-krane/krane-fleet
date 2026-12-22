@@ -13,3 +13,6 @@
   slack, risk; risk ignores ordered and forecast dates).
 - Inam asks "where does this date come from?" and wants the code answer. Keep tying each date to
   the field that sets it.
+- Done: 0003 two columns (ENG-6276 next submittal deadline vs our next milestone; a submittal's
+  deadline is the worst case of its linked materials). Inam asked for it after not following the
+  chat explanation: a worked example with real numbers beat the bullet list.

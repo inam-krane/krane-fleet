@@ -25,8 +25,9 @@ Grilled with Inam on Dec 22. One implementation question left. Decision record:
   Submittals, Delivery, then On site. The rest come as they get inputs.
 - **Q6 (Product): Where does stage show?** Answered: web only. Material log column and filter,
   chip on quick view and record. No new permission.
-- **Q7: Does the MVP leave risk as it is?** Answered: no. Once ordered, risk stops counting to
-  order-by.
+- **Q7: Does the MVP leave risk as it is?** Answered: no, then superseded (Dec 22, PRD round):
+  risk is out of this work. Schedule Alerts Part 1 (ENG-6782, ENG-7446) already changes risk for
+  ordered materials, with fuller rules.
 - **Q8: Where does the AI come in?** Answered: MVP none. V1: outreach and document evidence
   propose milestone dates through the harness, a person confirms. V2: watch for slips.
 - **Q9 (Product): Stage or next milestone first?** Answered: the column leads with the next
@@ -41,8 +42,7 @@ Grilled with Inam on Dec 22. One implementation question left. Decision record:
   wins; "Use linked records" goes back. Same for ordered and delivered dates.
 - **Q13 (Product): "Order by" for a sub-bought material?** Answered: after approval it goes to
   Delivery; next milestone "Order by …" until ordered, then "Needed on site …". Fabrication in V1.
-- **Q14: Risk once ordered?** Answered: required on site − expected on site when expected exists,
-  else required on site − today. Same thresholds; Received overrides.
+- **Q14: Risk once ordered?** Superseded: risk is Schedule Alerts' (ENG-6782), not this work.
 - **Q15: Who edits the inputs?** Answered: the existing material date-edit permission; hidden for
   roles without it.
 - **Q16: Core changes?** Answered (revised during the spec): no core code changes, but core-api
@@ -68,3 +68,14 @@ Grilled with Inam on Dec 22. One implementation question left. Decision record:
 - **Q22 (Product): Success signals.** Answered: share of materials with derived submittal dates;
   stage filter and next-milestone sort use; override rate on derived dates.
 - **Q23: Sync out to Procore or ACC?** Answered: no. Stages stay in Krane.
+- **Q29 (PRD round): Next submittal deadline (ENG-6276, Anjana) vs our next milestone?** Answered:
+  decide when we reach the column. If ENG-6276 has shipped, extend it into Next milestone, keeping
+  its rules and the submittals' own dates. If not, build Next milestone from scratch, tell Anjana,
+  and take ENG-6276 over.
+- **Q30 (PRD round): Who owns this on the product side, and who asked?** Answered: Tyler Britt owns
+  it. The request is Matt's ENG-6957 and Inam's ENG-7807 ("Stage comes back when core-api records
+  real milestones").
+- **Q31 (PRD round): Name Sycamore and HITT as the evidence?** Answered: yes, the PRD stays inside
+  the team.
+- **Q32 (PRD round): Who owns PO-before-submittal (PROD-395) now that Ben has left?** Answered:
+  Tyler. Listed in the PRD as an open question for him; it doesn't block this work.

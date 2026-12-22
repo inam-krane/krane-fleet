@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two columns that answer "what's due next"</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <script src="../assets/quiz.js" defer></script>
+</head>
+<body>
+<main>
+
+<nav class="crumbs">Material stages · <a href="0001-the-six-stages.html">Lesson 1</a> · <a href="0002-working-dates-backwards.html">Lesson 2</a> · <a href="../reference/whats-due-next.html">Cheat sheet</a> · <a href="../reference/date-chain.html">Date chain</a> · <a href="../../../GLOSSARY.md">Glossary</a></nav>
+
+<p class="eyebrow">Lesson 3 · about 12 minutes</p>
+<h1>Two columns that answer “what's due next”</h1>
+<p class="lede">Anjana's “Next submittal deadline” and our “Next milestone” look like the same thing. They're not. One storefront, followed from start to finish, shows exactly where they agree and where they split.</p>
+
+<div class="goal"><b>By the end you can</b>Say what each column shows for a material at any point in its life, explain why a submittal's deadline can be weeks earlier than the material's own, and say why we build ours on top of hers instead of next to it.</div>
+
+<h2>Warm-up: lesson 2, from memory</h2>
+
+<div class="quiz" data-answer="3">
+  <p class="q">Order by is…</p>
+  <ol>
+    <li>submit by plus the review time</li>
+    <li>the install start minus the buffer</li>
+    <li>required on site minus lead time</li>
+    <li>approve by plus the creation time</li>
+  </ol>
+  <p class="why"><b>Required on site minus lead time.</b> Install start minus the buffer is required on site itself.</p>
+</div>
+
+<div class="quiz inline" data-answer="2">
+  <p class="q">Two install dates feed one calculation. Which one do you take if you can't miss either?</p>
+  <ol><li>The later one</li><li>The earlier one</li><li>Their average date</li></ol>
+  <p class="why"><b>The earlier one.</b> Keep that in mind: it's the whole trick of this lesson.</p>
+</div>
+
+<h2>Step 1: links go both ways</h2>
+<p>A material can link to several submittals, and one submittal can link to several materials. The glazing sub sends one set of shop drawings that covers both the storefront and the entrance doors, because the same crew builds both.</p>
+<table>
+  <thead><tr><th>Material</th><th>Install starts (P6)</th><th>Lead time</th><th>Linked submittal</th></tr></thead>
+  <tbody>
+    <tr><td>Storefront</td><td>Sep 14, 2027</td><td>14 weeks (98 days)</td><td>08 41 13-02 Shop drawings</td></tr>
+    <tr><td>Entrance doors</td><td>Aug 2, 2027</td><td>10 weeks (70 days)</td><td>08 41 13-02 Shop drawings</td></tr>
+  </tbody>
+</table>
+<p>One submittal, two materials. Its approval holds up both orders.</p>
+
+<h2>Step 2: a submittal's deadline is the worst case</h2>
+<p>A submittal has its own Submit by and Approve by, shown on the Submittals page. Krane computes them from <em>all</em> its linked materials at once, taking the worst case of each input:<a class="cite" href="#k1">K1</a></p>
+<ul>
+  <li>the <strong>earliest</strong> install date among them (the doors, Aug 2)</li>
+  <li>the <strong>longest</strong> lead time among them (the storefront, 98 days)</li>
+</ul>
+<p>It has to, because one approval must arrive in time for whichever material is tightest. Here are all three on lesson 2's backwards timeline, on one calendar. Read each row from its right end (install) to its left end (submit by):</p>
+
+<figure class="wide" style="max-width:60rem">
+<div class="diagram-container">
+<svg style="min-width:920px" viewBox="0 0 920 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ws-title ws-desc">
+<title id="ws-title">Three date chains on one calendar</title>
+<desc id="ws-desc">The entrance doors and the storefront each work back from their own install date and lead time; the shared shop-drawing submittal takes the doors' earlier on-site date and the storefront's longer lead time, so its submit-by date lands on March 24, before either material's own.</desc>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="24" y="24" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">2027, TO SCALE · READ EACH ROW RIGHT TO LEFT</text>
+<line x1="241" y1="44" x2="241" y2="320" stroke="rgba(45,49,66,0.08)" stroke-width="1"/>
+<text x="245" y="42" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.12em">APR</text>
+<line x1="355" y1="44" x2="355" y2="320" stroke="rgba(45,49,66,0.08)" stroke-width="1"/>
+<text x="359" y="42" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.12em">MAY</text>
+<line x1="472" y1="44" x2="472" y2="320" stroke="rgba(45,49,66,0.08)" stroke-width="1"/>
+<text x="476" y="42" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.12em">JUN</text>
+<line x1="586" y1="44" x2="586" y2="320" stroke="rgba(45,49,66,0.08)" stroke-width="1"/>
+<text x="590" y="42" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.12em">JUL</text>
+<line x1="704" y1="44" x2="704" y2="320" stroke="rgba(45,49,66,0.08)" stroke-width="1"/>
+<text x="708" y="42" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.12em">AUG</text>
+<line x1="822" y1="44" x2="822" y2="320" stroke="rgba(45,49,66,0.08)" stroke-width="1"/>
+<text x="826" y="42" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.12em">SEP</text>
+<text x="24" y="94" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Entrance doors</text>
+<text x="24" y="108" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">install Aug 2 · lead 70 d</text>
+<line x1="317" y1="96" x2="708" y2="96" stroke="#2d3142" stroke-width="1.4"/>
+<rect x="436" y="104" width="66" height="13" rx="2" fill="#f5f5f5"/>
+<text x="469" y="114" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">LEAD 70 D</text>
+<rect x="616" y="104" width="78" height="13" rx="2" fill="#f5f5f5"/>
+<text x="655" y="114" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">BUFFER 28 D</text>
+<circle cx="317" cy="96" r="4.5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="317" y="130" fill="#2d3142" font-size="9.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Submit by</text>
+<text x="317" y="142" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Apr 21</text>
+<circle cx="336" cy="96" r="4.5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="336" y="72" fill="#2d3142" font-size="9.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Order by</text>
+<text x="336" y="84" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Apr 26</text>
+<circle cx="602" cy="96" r="4.5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="602" y="72" fill="#2d3142" font-size="9.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">On site</text>
+<text x="602" y="84" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Jul 5</text>
+<circle cx="708" cy="96" r="4.5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="708" y="72" fill="#2d3142" font-size="9.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Install</text>
+<text x="708" y="84" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Aug 2</text>
+<text x="24" y="186" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Storefront</text>
+<text x="24" y="200" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">install Sep 14 · lead 98 d</text>
+<line x1="374" y1="188" x2="871" y2="188" stroke="#2d3142" stroke-width="1.4"/>
+<rect x="546" y="196" width="66" height="13" rx="2" fill="#f5f5f5"/>
+<text x="579" y="206" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">LEAD 98 D</text>
+<rect x="779" y="196" width="78" height="13" rx="2" fill="#f5f5f5"/>
+<text x="818" y="206" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">BUFFER 28 D</text>
+<circle cx="374" cy="188" r="4.5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="374" y="222" fill="#2d3142" font-size="9.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Submit by</text>
+<text x="374" y="234" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">May 6</text>
+<circle cx="393" cy="188" r="4.5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="393" y="164" fill="#2d3142" font-size="9.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Order by</text>
+<text x="393" y="176" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">May 11</text>
+<circle cx="765" cy="188" r="4.5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="765" y="164" fill="#2d3142" font-size="9.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">On site</text>
+<text x="765" y="176" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Aug 17</text>
+<circle cx="871" cy="188" r="4.5" fill="#ffffff" stroke="#2d3142" stroke-width="1.4"/>
+<text x="871" y="164" fill="#2d3142" font-size="9.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Install</text>
+<text x="871" y="176" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Sep 14</text>
+<text x="24" y="278" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist', sans-serif">Submittal 08 41 13-02</text>
+<text x="24" y="292" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace">linked to both</text>
+<line x1="210" y1="280" x2="602" y2="280" stroke="#bf4520" stroke-width="1.4"/>
+<rect x="343" y="288" width="144" height="13" rx="2" fill="#f5f5f5"/>
+<text x="415" y="298" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.1em">STOREFRONT'S LEAD 98 D</text>
+<circle cx="210" cy="280" r="4.5" fill="#ffffff" stroke="#bf4520" stroke-width="1.4"/>
+<text x="210" y="314" fill="#bf4520" font-size="9.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Submit by</text>
+<text x="210" y="326" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Mar 24</text>
+<circle cx="229" cy="280" r="4.5" fill="#ffffff" stroke="#bf4520" stroke-width="1.4"/>
+<text x="229" y="256" fill="#bf4520" font-size="9.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Approve by</text>
+<text x="229" y="268" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Mar 29</text>
+<circle cx="602" cy="280" r="4.5" fill="#ffffff" stroke="#bf4520" stroke-width="1.4"/>
+<text x="602" y="256" fill="#bf4520" font-size="9.5" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">On site</text>
+<text x="602" y="268" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">Jul 5 (doors')</text>
+<text x="24" y="356" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Between submit by and order by sits the 5-day review. The submittal row uses the earliest on-site date (the doors') and the longest lead (the storefront's), so it starts first.</text>
+</svg>
+</div>
+<figcaption>The doors need their submittal back by Apr 26, the storefront by May 11. The submittal can't use either: it starts from the doors' Jul 5 on-site date and subtracts the storefront's 98 days, landing on Mar 29 to approve and Mar 24 to submit.<a class="cite" href="#k1">K1</a></figcaption>
+</figure>
+
+<div class="box">
+  <h3>Where 28, 98 and 5 come from</h3>
+  <ul>
+    <li><b>28 days, buffer:</b> a project setting, “Required On Site Buffer Days”. Krane's default is 28; each project can change it.<a class="cite" href="#k2">K2</a></li>
+    <li><b>5 days, review:</b> a project setting, “Review Duration”, default 5. So is “Creation Duration” (5) and “Post-Approval Buffer” (0).<a class="cite" href="#k2">K2</a></li>
+    <li><b>98 and 70 days, lead time:</b> not a setting. It's typed on each material (in weeks or days; weeks are stored × 7), from the supplier's quote: “Kawneer says 14 weeks” is 98 days. With none typed, Krane uses its own estimate for the material.</li>
+    <li><b>Sep 14 and Aug 2, install:</b> the start dates of the P6 activities each material is linked to, from the schedule the GC imports.</li>
+  </ul>
+  <p>The specific numbers here are my example. Only the 28, 5, 5 and 0 defaults are Krane's.</p>
+</div>
+
+<p>The same dates as a table:</p>
+<table>
+  <thead><tr><th></th><th>Storefront's own chain</th><th>Doors' own chain</th><th>Submittal 08 41 13-02</th></tr></thead>
+  <tbody>
+    <tr><td>Required on site</td><td>Aug 17</td><td>Jul 5</td><td>Jul 5 (earliest)</td></tr>
+    <tr><td>Order by</td><td>May 11 (−98)</td><td>Apr 26 (−70)</td><td>Mar 29 (−98, longest)</td></tr>
+    <tr><td>Approve by</td><td>May 11</td><td>Apr 26</td><td><b>Mar 29</b></td></tr>
+    <tr><td>Submit by</td><td>May 6</td><td>Apr 21</td><td><b>Mar 24</b></td></tr>
+  </tbody>
+</table>
+<p>So for the storefront, two different “submit by” dates exist: <b>May 6</b> from its own chain, <b>Mar 24</b> from the submittal. The submittal's is earlier than both materials' own, because it mixes the doors' install date with the storefront's lead time.</p>
+
+<div class="drill" data-answer="24">
+  <p class="q">The PE adds a third material to that submittal: a canopy with install Aug 2 and a 12-week (84-day) lead time. Does the submittal's Submit by change? Type its day in March.</p>
+  <p class="why"><b>Still March 24.</b> The earliest install is still Aug 2 and the longest lead is still the storefront's 98 days. A new material only moves the submittal's dates if it's needed sooner or takes longer.</p>
+</div>
+
+<p class="aside">This is why my spec was wrong to use the material's own chain for the submittal rows. The storefront would show “Submit by May 6” in Materials while the Submittals page says Mar 24 for the same submittal. Same thing, two dates: the PE stops trusting both. Anjana's ticket requires “The date matches the Submittals page.”<a class="cite" href="#l1">L1</a></p>
+
+<h2>Step 3: follow the storefront through both columns</h2>
+
+<figure class="wide" style="max-width:60rem">
+<div class="diagram-container">
+<svg style="min-width:920px" viewBox="0 0 920 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="cols-title cols-desc">
+<title id="cols-title">What each column shows as a material moves</title>
+<desc id="cols-desc">A material passes through six situations, from no submittal linked to received; the next submittal deadline column shows a date only while submittals are open, and the next milestone column shows a date in all six.</desc>
+<defs><marker id="cols-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="24" y="28" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.18em">ONE MATERIAL, LEFT TO RIGHT OVER TIME</text>
+<line x1="156" y1="74" x2="171" y2="74" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#cols-arrow)"/>
+<line x1="304" y1="74" x2="319" y2="74" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#cols-arrow)"/>
+<line x1="452" y1="74" x2="467" y2="74" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#cols-arrow)"/>
+<line x1="600" y1="74" x2="615" y2="74" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#cols-arrow)"/>
+<line x1="748" y1="74" x2="763" y2="74" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#cols-arrow)"/>
+<rect x="24" y="48" width="132" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="90" y="70" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">No submittal</text>
+<text x="90" y="86" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">linked yet</text>
+<rect x="172" y="48" width="132" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="238" y="70" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Submittal</text>
+<text x="238" y="86" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">not sent</text>
+<rect x="320" y="48" width="132" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="386" y="70" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Submittal</text>
+<text x="386" y="86" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">in review</text>
+<rect x="468" y="48" width="132" height="52" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="534" y="70" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">All approved</text>
+<text x="534" y="86" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">not ordered</text>
+<rect x="616" y="48" width="132" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="682" y="70" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Ordered</text>
+<text x="682" y="86" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">on its way</text>
+<rect x="764" y="48" width="132" height="52" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="830" y="70" fill="#2d3142" font-size="11" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Received</text>
+<text x="830" y="86" fill="#4f5d75" font-size="8.5" font-family="'Geist Mono', monospace" text-anchor="middle">on site</text>
+<text x="24" y="120" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">NEXT SUBMITTAL DEADLINE · ENG-6276</text>
+<rect x="24" y="132" width="132" height="28" rx="4" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="90" y="150" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">—</text>
+<rect x="172" y="132" width="132" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="238" y="150" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Submit by Mar 24</text>
+<rect x="320" y="132" width="132" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="386" y="150" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Approve by Mar 29</text>
+<rect x="468" y="132" width="132" height="28" rx="4" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="534" y="150" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">—</text>
+<rect x="616" y="132" width="132" height="28" rx="4" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="682" y="150" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">—</text>
+<rect x="764" y="132" width="132" height="28" rx="4" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="830" y="150" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">—</text>
+<text x="24" y="192" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">NEXT MILESTONE · OURS</text>
+<rect x="24" y="204" width="132" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="90" y="222" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Link a submittal</text>
+<rect x="172" y="204" width="132" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="238" y="222" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Submit by Mar 24</text>
+<rect x="320" y="204" width="132" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="386" y="222" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Approve by Mar 29</text>
+<rect x="468" y="204" width="132" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="534" y="222" fill="#bf4520" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Order by May 11</text>
+<rect x="616" y="204" width="132" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="682" y="222" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Needed Aug 17</text>
+<rect x="764" y="204" width="132" height="28" rx="4" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="830" y="222" fill="#2d3142" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Received Aug 12</text>
+<text x="24" y="264" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Dates are the storefront example below. The orange box is the gap HITT fills with a daily spreadsheet: everything approved, nothing ordered.</text>
+</svg>
+</div>
+<figcaption>The same material at six moments. The top row is Anjana's column, the bottom row is ours. They agree while submittals are open; hers goes blank everywhere else.<a class="cite" href="#l1">L1</a></figcaption>
+</figure>
+
+<p>Anjana's column follows four rules:<a class="cite" href="#l1">L1</a></p>
+<ol>
+  <li>Look at the material's linked submittals that are still open (not closed, not archived, and not closeout, warranty or O&amp;M ones).</li>
+  <li>For each, take “Submit by” if it hasn't gone to review yet (not started, in preparation, revise and resubmit), or “Approve by” if it's in review.</li>
+  <li>Show the earliest of those, with the submittal's number.</li>
+  <li>Blank once the material is ordered or received.</li>
+</ol>
+<p>So her column has nothing to say when there's no open submittal. That covers four of the six moments: nothing linked yet, everything approved, ordered, received.</p>
+<p>The orange box is the expensive blank. Every submittal is approved, nobody has ordered, and order-by is coming. HITT's team runs a daily 5 AM report outside Krane listing exactly these materials, because nothing in the log shows them.<a class="cite" href="#l2">L2</a> Our column shows “Order by May 11” there.</p>
+
+<h2>Step 4: so why not just build ours?</h2>
+<ul>
+  <li><b>Hers is already planned</b>: this cycle, and Customer Success asked for it.</li>
+  <li><b>Her rules are the right rules</b> for the submittal part: submittal dates that match the Submittals page.</li>
+  <li><b>Two columns would confuse.</b> “Next submittal deadline: Approve by Mar 29” next to “Next milestone: Approve by Mar 29” is the same fact twice.</li>
+</ul>
+<p>So: she ships her column as it is. Our MVP then widens that same column, keeps her two middle cells and her dates untouched, and fills the four blanks: Link a submittal, Order by, Needed on site, Received. It gets renamed Next milestone. One column, built in two steps.</p>
+
+<h2>Check yourself</h2>
+
+<div class="quiz inline" data-answer="4">
+  <p class="q">The storefront's submittal is approved, but nothing is ordered yet. What does Anjana's column show?</p>
+  <ol><li>Order by May 11</li><li>Approve by Mar 29</li><li>Submit by Mar 24</li><li>Blank, no date shown</li></ol>
+  <p class="why"><b>Blank.</b> No open submittal is left, so there's no submittal deadline to show. Ours shows “Order by May 11”.</p>
+</div>
+
+<div class="quiz" data-answer="1">
+  <p class="q">Why is the submittal's Submit by (Mar 24) earlier than the storefront's own (May 6)?</p>
+  <ol>
+    <li>It takes the doors' install date</li>
+    <li>It uses a longer review period</li>
+    <li>It ignores the storefront's lead time</li>
+    <li>It counts working days, not calendar</li>
+  </ol>
+  <p class="why"><b>It takes the doors' install date</b> (the earliest) together with the storefront's 98-day lead (the longest). Worst case of both.</p>
+</div>
+
+<div class="quiz inline" data-answer="2">
+  <p class="q">A material has no submittal linked yet. Which column flags it?</p>
+  <ol><li>Anjana's only</li><li>Ours only</li><li>Both columns</li><li>Neither column</li></ol>
+  <p class="why"><b>Ours only</b>: “Link a submittal”. Hers is blank because there's no submittal to read a deadline from.</p>
+</div>
+
+<div class="quiz" data-answer="3">
+  <p class="q">In the Submittals stage, where should our column take its dates from?</p>
+  <ol>
+    <li>The material's own chain</li>
+    <li>The latest submittal's dates</li>
+    <li>The submittals' own deadlines</li>
+    <li>Whatever the PE typed</li>
+  </ol>
+  <p class="why"><b>The submittals' own deadlines</b>, the same ones the Submittals page shows, earliest open one first. That's Anjana's rule, and we keep it.</p>
+</div>
+
+<p class="score" data-score></p>
+
+<hr>
+
+<div class="box accent">
+  <h3>Read this next</h3>
+  <p>Anjana's ticket, <a href="https://linear.app/krane-tech/issue/ENG-6276">ENG-6276 “Show the next submittal deadline in Materials”</a>. Read its rules table and “Done when” list. You now know every case it covers and the four it leaves blank.</p>
+</div>
+
+<div class="box">
+  <h3>Ask me</h3>
+  <p>Still fuzzy on the worst-case rule, or want to see these dates on a real project's material? Ask me in the thread.</p>
+</div>
+
+<p>Quick reference: <a href="../reference/whats-due-next.html">the two-columns cheat sheet</a>.</p>
+
+<h3 id="sources">Sources</h3>
+<p style="font-family:var(--sans);font-size:0.82rem;color:var(--muted);margin-bottom:0">Krane's own tickets and code</p>
+<ol style="font-family:var(--sans);font-size:0.82rem;line-height:1.5;color:var(--muted);list-style:none;padding-left:0">
+  <li id="l1"><a href="https://linear.app/krane-tech/issue/ENG-6276">L1 · ENG-6276, Show the next submittal deadline in Materials</a>: the column's rules, what it skips, blank once ordered, match the Submittals page.</li>
+  <li id="l2"><a href="https://linear.app/krane-tech/issue/PROD-398">L2 · PROD-398, Materials show On Track while linked submittals are overdue</a>: HITT's daily report of approved-but-not-ordered materials.</li>
+  <li id="k2"><a href="file:///home/inam/work/krane/platform/packages/db/constants/appConstants.ts">K2 · platform, db/constants/appConstants.ts</a> and core's project settings labels: buffer 28, review 5, creation 5, post-approval 0.</li>
+  <li id="k1"><a href="file:///home/inam/work/krane/core-api/internal/modules/submittals/repositories/query_builder/computed_inputs.go">K1 · core-api, submittals/repositories/query_builder/computed_inputs.go</a>: a submittal's required on site from the earliest incomplete linked activity, its lead time the longest across linked materials.</li>
+</ol>
+
+</main>
+</body>
+</html>

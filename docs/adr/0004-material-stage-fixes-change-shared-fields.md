@@ -3,17 +3,18 @@
 Status: Accepted.
 
 Core is maintenance only, yet the material stage work changes what core shows. Behind a
-per-organization flag, core-api applies the new risk rule and the submitted and approved dates
-derived from linked submittals to the existing fields both apps read, instead of adding parallel
+per-organization flag, core-api applies the submitted and approved dates derived from linked
+submittals to the existing fields both apps read, instead of adding parallel
 fields for web. Core's code doesn't change. We chose one truth over a clean split: with parallel
-fields, the same material could be Critical in core and On track in web, and the duplicate fields
-would need merging when core retires. Everything new (stage, next milestone, date sources,
+fields, the same material could show different dates in core and web, and the duplicate fields
+would need merging when core retires. (Risk was part of this decision until Schedule Alerts took
+it over; it is not changed by this work.) Everything new (stage, next milestone, date sources,
 "Use linked records", "No submittal needed") is web-only.
 
 ## Considered Options
 
-- **Additive fields read only by web.** Rejected. Two risk colors for one material, and a fix to
-  a real bug (ordered items turning Critical) kept from core's users.
+- **Additive fields read only by web.** Rejected. Two sets of dates for one material, and a fix
+  kept from core's users.
 
 ## Consequences
 

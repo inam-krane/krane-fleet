@@ -39,7 +39,7 @@ body {
 main { max-width: var(--measure); margin: 0 auto; padding: 4rem 1.5rem 6rem; }
 
 /* Wide blocks (diagrams, tables) may break out of the text column. */
-.wide { width: min(72rem, calc(100vw - 3rem)); margin-left: 50%; transform: translateX(-50%); }
+.wide { width: min(72rem, calc(100vw - 3rem)); margin-left: 50%; transform: translateX(-50%); clear: both; }
 
 .eyebrow {
   font-family: var(--mono);
