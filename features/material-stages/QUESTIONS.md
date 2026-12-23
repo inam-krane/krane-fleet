@@ -87,3 +87,13 @@ Grilled with Inam on Dec 22. Nothing open. Decision records: ADRs 0003, 0004 and
   change. Recording starts now, in parallel with the MVP. Procore and ProjectSight organizations get
   the flag first; ACC-heavy ones after the history ships. ADR 0005. data-pipeline is gone (Dagster
   removed in PLAT-433); kai-api is the only writer of submittal status.
+- **Q36 (build, Dec 23): Sources for ordered, received and awarded dates?** Answered: not in
+  ENG-7995 (it records sources for submitted and approved only, since the columns can't tell who set
+  the others). Follow-up ENG-8008: each write path records its own source when it sets the date; no
+  backfill by guessing.
+- **Q37 (build, Dec 23): The next milestone's submittal slows the material list.** Answered: ENG-8000
+  ships the read-time lookup behind the flag (10,000-material list +35–60%). ENG-8011 (platform:
+  `material_cache.next_milestone_submittal_id` plus a CHECK on `next_milestone`) and ENG-8012
+  (core-api: store it in the refresh, join on read) fix it, and both block the web column ENG-8001
+  and any rollout. Closeout/warranty/O&M submittals are recognised by free-text type until Krane has
+  a real submittal category.
