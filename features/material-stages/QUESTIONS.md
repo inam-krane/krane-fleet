@@ -1,15 +1,6 @@
 # Material stages: open questions
 
-Grilled with Inam on Dec 22. One implementation question left. Decision record:
-`docs/adr/0003-material-stage-is-derived-never-set.md`.
-
-## Inam
-
-- **Q28: Which submittal dates mark "submitted" and "approved"?** The rule is settled (Q11); the
-  columns are not. Candidates are the date a submittal went to review and the date its outcome
-  came back, as synced from Procore or ACC or recorded in Krane. Blocks: the derivation, not the
-  design.
-
+Grilled with Inam on Dec 22. Nothing open. Decision records: ADRs 0003, 0004 and 0005.
 
 ## Answered
 
@@ -79,3 +70,20 @@ Grilled with Inam on Dec 22. One implementation question left. Decision record:
   the team.
 - **Q32 (PRD round): Who owns PO-before-submittal (PROD-395) now that Ben has left?** Answered:
   Tyler. Listed in the PRD as an open question for him; it doesn't block this work.
+- **Q33 (build, Dec 23): How does turning the flag on or off reach existing rows, and what does a
+  PostHog failure do?** Answered: each material cache row stores whether it was built with
+  material-stages on. The hourly rebuild also rebuilds projects whose rows don't match the
+  organization's current flag. A failed evaluation keeps each row's last mode, never flips to off,
+  so stages don't flicker or record fake moves. Option chosen over a one-step rollout with no
+  server-side flag, which would reverse Q20 and Q21.
+- **Q34 (build, Dec 23): How is a received material stored, and what does web call it?**
+  Answered: stored as `installation` (the six-stage model's stage for received, not yet
+  installed; no migration, no new value). Web labels it "On site" in the MVP and switches to
+  Installation in V2, when installing and installed milestones exist.
+- **Q28/Q35 (build, Dec 23): Which submittal dates mark "submitted" and "approved"?** Answered:
+  none of a tool's date columns decides it; reached comes from Krane's submittal status. Dates:
+  interim (ENG-7995) `sent_date` and `resolved_on_at` (never before the sent date), no date when
+  missing; target a submittal status history written by kai-api's sync on every Krane status
+  change. Recording starts now, in parallel with the MVP. Procore and ProjectSight organizations get
+  the flag first; ACC-heavy ones after the history ships. ADR 0005. data-pipeline is gone (Dagster
+  removed in PLAT-433); kai-api is the only writer of submittal status.

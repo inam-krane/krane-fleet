@@ -182,6 +182,12 @@ a stock part the spec doesn't ask about. It moves the material past submittals. 
 material with nothing linked waits in submittals.
 _Avoid_: Exempt, N/A
 
+**Submittal status history**:
+Krane's own dated record of every change to a submittal's Krane status, written when a sync sees
+the change. It says when a submittal went to review or was approved, the same way for every
+connected tool.
+_Avoid_: Revision history (that's new issues of a submittal), audit log
+
 **Milestone**:
 A dated point inside a **material stage**, like `po_issued` or `tests_complete`. Each carries
 required, committed, forecast and actual dates.
