@@ -32,6 +32,9 @@ The automated tests live in each PR. These are the ones a person runs in the app
 | S9 | Award the switchgear (or issue its PO) | Moves on to Submittals | 7996 | |
 | S10 | Mark the stock part No submittal needed, then unmark it | Leaves Submittals, then comes back | 7996, 7999 | |
 | S11 | Add a material through AutoLog's Add to project log | Has a stage at once, no waiting | 7996 | |
+| S12 | Set PO status Issued with no ordered date, submittals approved | Delivery, "Needed on site" (not "Order by") | 8016 | |
+| S13 | Receive a material that has no PO status or ordered date | On site, not "Order by" | 8016 | |
+| S14 | Receive a material whose submittal isn't approved | Stays in Submittals | 8016 | |
 
 ## Dates and sources
 

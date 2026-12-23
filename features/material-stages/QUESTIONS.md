@@ -11,6 +11,13 @@ Grilled with Inam on Dec 22. Decision records: ADRs 0003, 0004 and 0005.
   deadline), and whether the material follows the package's computed stage one to one. Blocks:
   ENG-8013, not the MVP.
 
+- **Q40 (Tyler): Should Krane prompt for the order date when a PO is marked Issued?** Locally, 49 of
+  49 materials with PO status Issued had no ordered date. The stage doesn't need it (ENG-8016 counts
+  Issued as ordered), but arrival estimates do (order date + lead time, ENG-6782). Proposal: when PO
+  status switches to Issued, show the ordered date inline prefilled with today; never block the
+  save; a quiet "Add the order date" hint on the record; let Procurement POs, supplier outreach and
+  (V1) the agent fill it. Small follow-up, not MVP.
+
 ## Answered
 
 - **Q1: Is the stage always derived, never set by hand?** Answered: yes. People edit the facts,
@@ -106,3 +113,9 @@ Grilled with Inam on Dec 22. Decision records: ADRs 0003, 0004 and 0005.
   (core-api: store it in the refresh, join on read) fix it, and both block the web column ENG-8001
   and any rollout. Closeout/warranty/O&M submittals are recognised by free-text type until Krane has
   a real submittal category.
+- **Q39 (build, Dec 23): Show "No submittal needed" when submittals are already linked?** Answered:
+  no. The switch shows only when the material has no counted (non-void) linked submittal, or when the
+  mark is already on so it can be turned off. Risk still saying "No linked submittals" is fixed by
+  Schedule Alerts' ENG-6783, not by this work.
+- **Q41 (build, Dec 23): A received material whose submittals aren't approved?** Answered: stays in
+  Submittals; the earliest missing step wins. "On site but never approved" is worth seeing.
