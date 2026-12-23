@@ -1,6 +1,15 @@
 # Material stages: open questions
 
-Grilled with Inam on Dec 22. Nothing open. Decision records: ADRs 0003, 0004 and 0005.
+Grilled with Inam on Dec 22. Decision records: ADRs 0003, 0004 and 0005.
+
+## Product
+
+- **Q38 (Tyler): How are the Sourcing steps' due dates worked out?** ENG-8013 splits a package
+  material's Sourcing next milestone into RFP issued by, Award by and PO issued by, from Vitalii's
+  solicitation, award and PO records. Open: what goes in the backwards chain from Order by (a bid
+  period and an evaluation time as project settings, defaults, or the solicitation's own response
+  deadline), and whether the material follows the package's computed stage one to one. Blocks:
+  ENG-8013, not the MVP.
 
 ## Answered
 
