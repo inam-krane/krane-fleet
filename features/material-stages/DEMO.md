@@ -33,6 +33,14 @@ For CS and product, about 10 minutes. Krane Demo org (UAT `ee915a84-6e23-4a6c-b6
 9. What's next: Sourcing as three steps (ENG-8013), the order-date prompt (Q40), V1 agent proposing
    dates.
 
+## After: narrated video
+
+- Cut the live recording into the flow's steps; a short plain-words script per step for CS and
+  product; voice per step; captions burned in (works muted); stitch with ffmpeg. Output an MP4 under
+  `var/material-stages-demo/`; optionally a private artifact.
+- Voice: a local tool (Piper, installed only in a scratch venv, nothing leaves the machine) unless
+  Inam gets admin consent for ElevenLabs. Keep it internal: it shows UAT data.
+
 ## Dry-run picks
 
 (fill in: material per state, with its number)
