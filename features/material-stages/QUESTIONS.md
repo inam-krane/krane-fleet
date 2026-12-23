@@ -11,8 +11,9 @@ Grilled with Inam on Dec 22. Decision records: ADRs 0003, 0004 and 0005.
   deadline), and whether the material follows the package's computed stage one to one. Blocks:
   ENG-8013, not the MVP.
 
-- **Q40 (Tyler): Should Krane prompt for the order date when a PO is marked Issued?** Locally, 49 of
-  49 materials with PO status Issued had no ordered date. The stage doesn't need it (ENG-8016 counts
+- **Q40 (Tyler): Should Krane prompt for the order date when a PO is marked Issued?** Production
+  (Metabase, Dec 23, 43 orgs, 30,849 materials): 2,774 of 2,815 Issued POs (98.5%) have no ordered
+  date; 1,321 of 1,345 received materials (98%) were received by status alone, no delivered date. The stage doesn't need it (ENG-8016 counts
   Issued as ordered), but arrival estimates do (order date + lead time, ENG-6782). Proposal: when PO
   status switches to Issued, show the ordered date inline prefilled with today; never block the
   save; a quiet "Add the order date" hint on the record; let Procurement POs, supplier outreach and
