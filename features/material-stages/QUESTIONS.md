@@ -120,3 +120,6 @@ Grilled with Inam on Dec 22. Decision records: ADRs 0003, 0004 and 0005.
   Schedule Alerts' ENG-6783, not by this work.
 - **Q41 (build, Dec 23): A received material whose submittals aren't approved?** Answered: stays in
   Submittals; the earliest missing step wins. "On site but never approved" is worth seeing.
+- **Q29 follow-up (Dec 23):** ENG-6276 never shipped; Anjana reassigned it to Inam. ENG-8001 builds
+  Next milestone from scratch with ENG-6276's rules for the submittal rows and closes ENG-6276 when it
+  ships.
