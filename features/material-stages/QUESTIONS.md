@@ -123,3 +123,6 @@ Grilled with Inam on Dec 22. Decision records: ADRs 0003, 0004 and 0005.
 - **Q29 follow-up (Dec 23):** ENG-6276 never shipped; Anjana reassigned it to Inam. ENG-8001 builds
   Next milestone from scratch with ENG-6276's rules for the submittal rows and closes ENG-6276 when it
   ships.
+- **Q42 (build, Dec 23): Where do on-site materials sort in the Next milestone column?** Answered:
+  last. Order: dated milestones earliest first, then undated, then on site. The export follow-up for
+  Stage and Next milestone is ENG-8018.
